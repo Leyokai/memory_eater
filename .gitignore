@@ -1,0 +1,9 @@
+# Arquivos de aula / referência local não publicados no GitHub Pages
+*.pptx
+*.docx
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

@@ -1,0 +1,786 @@
+// =============================================================================
+// Motor Principal — The Memory Eater: Present Simple Quest
+// =============================================================================
+
+(function () {
+  const MAX_HP = 1000;
+
+  const state = {
+    hp: MAX_HP,
+    xp: 0,
+    questIndex: 1, // 1, 2, 3
+    stepIndex: 0,
+    tutStep: 0, // 0, 1, 2
+    totalAttempts: 0,
+    correctActions: 0,
+    deck: null,
+    builderSelected: []
+  };
+
+  // Referências de DOM
+  const screens = {
+    start: document.getElementById("screen-start"),
+    tutorial: document.getElementById("screen-tutorial"),
+    game: document.getElementById("screen-game"),
+    result: document.getElementById("screen-result")
+  };
+
+  const els = {
+    startMonsterSlot: document.getElementById("start-monster-slot"),
+    battleMonsterSlot: document.getElementById("battle-monster-slot"),
+    resultMonsterSlot: document.getElementById("result-monster-slot"),
+    hpSegments: document.getElementById("hp-segments"),
+    hpText: document.getElementById("hud-hp-text"),
+    questLabel: document.getElementById("hud-quest-label"),
+    scoreBadge: document.getElementById("hud-score"),
+    stepTitle: document.getElementById("hud-step-title"),
+    stepCounter: document.getElementById("hud-step-counter"),
+    monsterSpeech: document.getElementById("monster-speech"),
+    damageFloat: document.getElementById("damage-float"),
+    questContent: document.getElementById("quest-content"),
+    feedbackBox: document.getElementById("feedback-box"),
+    feedbackIcon: document.getElementById("feedback-icon"),
+    feedbackTitle: document.getElementById("feedback-title"),
+    feedbackText: document.getElementById("feedback-text"),
+    btnNext: document.getElementById("btn-next"),
+    btnTutorial: document.getElementById("btn-tutorial"),
+    btnStart: document.getElementById("btn-start"),
+    btnReplay: document.getElementById("btn-replay"),
+    btnSound: document.getElementById("btn-sound"),
+    btnHelpBoard: document.getElementById("btn-help-board"),
+    btnCloseHelp: document.getElementById("btn-close-help"),
+    helpBackdrop: document.getElementById("help-backdrop"),
+    helpModal: document.getElementById("help-modal"),
+    tutBadge: document.getElementById("tut-badge"),
+    tutContent: document.getElementById("tutorial-content"),
+    btnTutPrev: document.getElementById("btn-tut-prev"),
+    btnTutNext: document.getElementById("btn-tut-next"),
+    btnSkipTut: document.getElementById("btn-skip-tut"),
+    resultBadge: document.getElementById("result-badge"),
+    resultTitle: document.getElementById("result-title"),
+    resultMessage: document.getElementById("result-message"),
+    statDamage: document.getElementById("stat-damage"),
+    statHpLeft: document.getElementById("stat-hp-left"),
+    statAccuracy: document.getElementById("stat-accuracy")
+  };
+
+  function showScreen(name) {
+    Object.keys(screens).forEach((key) => {
+      screens[key].classList.toggle("active", key === name);
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // TUTORIAL INTERATIVO (Slides 3 a 9 do PPTX + Espaços para Sprites)
+  // ---------------------------------------------------------------------------
+  function spriteCard(spriteName, baseVerb, thirdVerb, speakPhrase) {
+    return `
+      <div class="sprite-card">
+        <div class="sprite-placeholder">
+          <span class="sprite-placeholder-icon">🖼️</span>
+          <span>Espaço para sprite:<br><code>${spriteName}</code></span>
+        </div>
+        <div class="sprite-verb-label">${baseVerb} → <span>${thirdVerb}</span></div>
+        ${speakPhrase ? `<button class="speak-btn" type="button" data-say="${speakPhrase}" style="min-height:36px; min-width:36px; font-size:0.95rem;">🔊</button>` : ""}
+      </div>
+    `;
+  }
+
+  const tutorialSteps = [
+    {
+      badge: "📘 TUTORIAL • 1 DE 7 (SLIDE 3)",
+      render: () => `
+        <h2>1. O Verbo Irregular 'To Be'</h2>
+        <p style="font-size:0.88rem; color:#94a3b8;">Observe como o verbo muda dependendo do pronome:</p>
+        <div class="pronoun-table">
+          <div class="pronoun-row"><span>I</span><strong>am</strong></div>
+          <div class="pronoun-row"><span>You</span><strong>are</strong></div>
+          <div class="pronoun-row accent"><span>He / She / It</span><strong>is</strong></div>
+          <div class="pronoun-row"><span>We / They</span><strong>are</strong></div>
+        </div>
+        <div class="tut-mini-check">
+          <strong>⚡ Descoberta: qual forma é exclusiva de He / She / It?</strong>
+          <div class="tut-mini-options">
+            <button class="option-btn" type="button" data-tut-ans="wrong" data-tut-msg="❌ 'are' é usado com You, We e They.">are</button>
+            <button class="option-btn" type="button" data-tut-ans="correct" data-tut-msg="✅ Isso! 'He / She / It' usa 'is'!">is</button>
+          </div>
+          <span id="tut-mini-feedback" style="font-size:0.84rem; color:#94a3b8;">Toque na resposta certa!</span>
+        </div>
+      `
+    },
+    {
+      badge: "📘 TUTORIAL • 2 DE 7 (SLIDE 4)",
+      render: () => `
+        <h2>2. O Verbo 'To Run' (Correr)</h2>
+        <div class="pronoun-table">
+          <div class="pronoun-row"><span>I / You</span><strong>run</strong></div>
+          <div class="pronoun-row"><span>We / They</span><strong>run</strong></div>
+          <div class="pronoun-row accent" style="grid-column: 1 / -1;"><span>He / She / It</span><strong>runs (+s)</strong></div>
+        </div>
+        <div class="sprite-grid" style="grid-template-columns: 1fr;">
+          ${spriteCard("verb-run.png", "run", "runs", "She runs fast.")}
+        </div>
+        <div class="tut-box">
+          <span class="tut-box-title">💡 Percebeu o padrão?</span>
+          <p>Apenas <strong>He / She / It</strong> (3ª pessoa do singular) ganha o <strong>-s</strong>!</p>
+        </div>
+      `
+    },
+    {
+      badge: "📘 TUTORIAL • 3 DE 7 (SLIDE 5)",
+      render: () => `
+        <h2>3. O Verbo 'To Sing' (Cantar)</h2>
+        <div class="pronoun-table">
+          <div class="pronoun-row"><span>I / You</span><strong>sing</strong></div>
+          <div class="pronoun-row"><span>We / They</span><strong>sing</strong></div>
+          <div class="pronoun-row accent" style="grid-column: 1 / -1;"><span>He / She / It</span><strong>sings (+s)</strong></div>
+        </div>
+        <div class="sprite-grid" style="grid-template-columns: 1fr;">
+          ${spriteCard("verb-sing.png", "sing", "sings", "He sings loudly.")}
+        </div>
+        <div class="tut-mini-check">
+          <strong>⚡ Teste rápido: qual completa "She ___ loudly"?</strong>
+          <div class="tut-mini-options">
+            <button class="option-btn" type="button" data-tut-ans="wrong" data-tut-msg="❌ Quase! Com He/She/It o verbo precisa de -s.">sing</button>
+            <button class="option-btn" type="button" data-tut-ans="correct" data-tut-msg="✅ Isso! Com She, o verbo ganha -s: sings!">sings</button>
+          </div>
+          <span id="tut-mini-feedback" style="font-size:0.84rem; color:#94a3b8;">Toque na resposta certa!</span>
+        </div>
+      `
+    },
+    {
+      badge: "📘 TUTORIAL • 4 DE 7 (SLIDE 6)",
+      render: () => `
+        <h2>4. A Regra Geral: O Sujeito Manda!</h2>
+        <div class="tut-compare-grid">
+          <div class="tut-compare-col">
+            <strong>I / You / We / They</strong>
+            <p style="margin-top:4px; color:#cbd5e1;">Verbo normal</p>
+          </div>
+          <div class="tut-compare-col highlight">
+            <strong>He / She / It</strong>
+            <p style="margin-top:4px; color:#e9d5ff;">Ganha <strong>-s</strong></p>
+          </div>
+        </div>
+        <div class="sprite-grid">
+          ${spriteCard("verb-sing.png", "sing", "sings", "She sings.")}
+          ${spriteCard("verb-run.png", "run", "runs", "He runs.")}
+          ${spriteCard("verb-laugh.png", "laugh", "laughs", "She laughs.")}
+          ${spriteCard("verb-jump.png", "jump", "jumps", "It jumps.")}
+        </div>
+      `
+    },
+    {
+      badge: "📘 TUTORIAL • 5 DE 7 (SLIDE 7)",
+      render: () => `
+        <h2>5. Terminações Especiais → +es</h2>
+        <div class="tut-box">
+          <span class="tut-box-title">✨ Termina em <code>-o, -ch, -sh, -ss, -s, -x, -z</code></span>
+          <p>Com <strong>He / She / It</strong>, adicionamos <strong>-es</strong> no final:</p>
+        </div>
+        <div class="sprite-grid">
+          ${spriteCard("verb-fix.png", "fix", "fixes", "She fixes.")}
+          ${spriteCard("verb-go.png", "go", "goes", "He goes.")}
+          ${spriteCard("verb-wish.png", "wish", "wishes", "She wishes.")}
+          ${spriteCard("verb-buzz.png", "buzz", "buzzes", "It buzzes.")}
+        </div>
+      `
+    },
+    {
+      badge: "📘 TUTORIAL • 6 DE 7 (SLIDE 8)",
+      render: () => `
+        <h2>6. Consoante + y → -ies</h2>
+        <div class="tut-box">
+          <span class="tut-box-title">✨ Antes do <code>y</code> tem consoante?</span>
+          <p>Com <strong>He / She / It</strong>, tiramos o <code>-y</code> e colocamos <strong>-ies</strong>:</p>
+        </div>
+        <div class="sprite-grid three-col">
+          ${spriteCard("verb-carry.png", "carry", "carries", "He carries.")}
+          ${spriteCard("verb-cry.png", "cry", "cries", "She cries.")}
+          ${spriteCard("verb-tidy.png", "tidy", "tidies", "He tidies.")}
+        </div>
+      `
+    },
+    {
+      badge: "📘 TUTORIAL • 7 DE 7 (SLIDE 9)",
+      render: () => `
+        <h2>7. Vogal + y → +s (+ Dica Final)</h2>
+        <div class="tut-box">
+          <span class="tut-box-title">✨ Antes do <code>y</code> tem vogal (a, e, i, o, u)?</span>
+          <p>Apenas adicionamos <strong>-s</strong> normalmente:</p>
+        </div>
+        <div class="sprite-grid three-col">
+          ${spriteCard("verb-say.png", "say", "says", "She says hi.")}
+          ${spriteCard("verb-play.png", "play", "plays", "He plays.")}
+          ${spriteCard("verb-buy.png", "buy", "buys", "She buys.")}
+        </div>
+        <div class="tut-box">
+          <span class="tut-box-title">🛡️ Lembrete para a Batalha:</span>
+          <p>• Negativa: <code>don't</code> / <code>doesn't</code> + verbo normal.<br>• Pergunta: <code>Do</code> / <code>Does</code> + verbo normal.</p>
+        </div>
+      `
+    }
+  ];
+
+  function startTutorial() {
+    state.tutStep = 0;
+    showScreen("tutorial");
+    renderTutorialStep();
+  }
+
+  function renderTutorialStep() {
+    const step = tutorialSteps[state.tutStep];
+    els.tutBadge.textContent = step.badge;
+    els.tutContent.innerHTML = step.render();
+
+    els.btnTutPrev.style.visibility = state.tutStep === 0 ? "hidden" : "visible";
+    els.btnTutNext.textContent =
+      state.tutStep === tutorialSteps.length - 1
+        ? "⚔️ Enfrentar o Memory Eater!"
+        : "Próximo ➜";
+
+    els.tutContent.querySelectorAll("[data-say]").forEach((btn) => {
+      btn.addEventListener("click", () => MemoryAudio.speakEnglish(btn.dataset.say));
+    });
+
+    const miniFeedback = document.getElementById("tut-mini-feedback");
+    els.tutContent.querySelectorAll("[data-tut-ans]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const msg = btn.dataset.tutMsg;
+        if (btn.dataset.tutAns === "correct") {
+          btn.classList.add("correct");
+          MemoryAudio.playHit();
+          if (miniFeedback) {
+            miniFeedback.textContent = msg || "✅ Correto!";
+            miniFeedback.style.color = "#86efac";
+          }
+        } else {
+          btn.classList.add("wrong");
+          MemoryAudio.playError();
+          if (miniFeedback) {
+            miniFeedback.textContent = msg || "❌ Tente a outra opção!";
+            miniFeedback.style.color = "#fca5a5";
+          }
+        }
+      });
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // ARENA DE BATALHA
+  // ---------------------------------------------------------------------------
+  function setMonsterState(monsterState, speechText) {
+    els.battleMonsterSlot.innerHTML = MemorySprites.renderMemoryEater(monsterState);
+    if (speechText) {
+      els.monsterSpeech.textContent = speechText;
+    }
+  }
+
+  function updateHud() {
+    els.hpText.textContent = `${state.hp} / ${MAX_HP} HP`;
+    els.hpSegments.setAttribute("aria-valuenow", String(state.hp));
+    MemorySprites.renderHpSegments(els.hpSegments, state.hp, MAX_HP);
+    els.scoreBadge.textContent = `⚡ ${state.xp} XP`;
+
+    const isQuest3 = state.questIndex === 3 && screens.game.classList.contains("active");
+    els.btnHelpBoard.classList.toggle("locked", isQuest3);
+    els.btnHelpBoard.title = isQuest3
+      ? "Help Board bloqueado na Quest 3! Use sua memória!"
+      : "Abrir Help Board";
+  }
+
+  function applyDamage(amount) {
+    if (amount <= 0) return;
+    state.hp = Math.max(0, state.hp - amount);
+    state.xp += amount;
+    updateHud();
+
+    els.damageFloat.textContent = `-${amount} HP!`;
+    els.damageFloat.classList.remove("show");
+    void els.damageFloat.offsetWidth;
+    els.damageFloat.classList.add("show");
+
+    setMonsterState("hit", amount >= 100 ? '"Ouch! My memories!"' : '"Arrgh!"');
+    MemoryAudio.playHit();
+  }
+
+  function showFeedback(kind, title, text) {
+    els.feedbackBox.className = `feedback-box ${kind}`;
+    els.feedbackIcon.textContent =
+      kind === "is-correct" ? "✅" : kind === "is-partial" ? "🛡️" : "💥";
+    els.feedbackTitle.textContent = title;
+    els.feedbackText.textContent = text;
+    els.feedbackBox.classList.remove("hidden");
+  }
+
+  function hideFeedback() {
+    els.feedbackBox.classList.add("hidden");
+  }
+
+  function startNewGame() {
+    state.hp = MAX_HP;
+    state.xp = 0;
+    state.questIndex = 1;
+    state.stepIndex = 0;
+    state.totalAttempts = 0;
+    state.correctActions = 0;
+    state.deck = MemoryQuestions.buildSessionDeck();
+    state.builderSelected = [];
+
+    showScreen("game");
+    updateHud();
+    renderCurrentStep();
+  }
+
+  function renderCurrentStep() {
+    hideFeedback();
+    updateHud();
+
+    if (state.questIndex === 1) {
+      const list = state.deck.q1;
+      const item = list[state.stepIndex];
+      els.questLabel.textContent = "QUEST 1 / 3";
+      els.stepTitle.textContent = "🎰 The Snare Spell";
+      els.stepCounter.textContent = `${state.stepIndex + 1} de ${list.length}`;
+      setMonsterState("snared", '"Hey! Let me go!"');
+      renderQuest1(item);
+    } else if (state.questIndex === 2) {
+      const list = state.deck.q2;
+      const item = list[state.stepIndex];
+      els.questLabel.textContent = "QUEST 2 / 3";
+      els.stepTitle.textContent = "🧰 Baú vs. Lixeira";
+      els.stepCounter.textContent = `${state.stepIndex + 1} de ${list.length}`;
+      setMonsterState("attacking", '"Catch my sentence!"');
+      renderQuest2(item);
+    } else if (state.questIndex === 3) {
+      const list = state.deck.q3;
+      const item = list[state.stepIndex];
+      els.questLabel.textContent = "QUEST 3 / 3";
+      els.stepTitle.textContent = "🧠 Help Board Strike";
+      els.stepCounter.textContent = `${state.stepIndex + 1} de ${list.length}`;
+      setMonsterState("idle", '"You forgot the Help Board!"');
+      renderQuest3(item);
+    } else if (state.questIndex === 4) {
+      const list = state.deck.extras;
+      const item = list[state.stepIndex];
+      els.questLabel.textContent = "⚡ GOLPE EXTRA";
+      els.stepTitle.textContent = "🔥 Última Chance!";
+      els.stepCounter.textContent = `Extra ${state.stepIndex + 1} de ${list.length}`;
+      setMonsterState("attacking", `"${state.hp} HP left! Try to stop me!"`);
+
+      if (item.type === "q1") {
+        renderQuest1(item);
+      } else if (item.type === "q2") {
+        renderQuest2(item);
+      } else {
+        renderQuest3(item);
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // QUEST 1: The Snare Spell + Spin the Spinners! (Slide 11)
+  // ---------------------------------------------------------------------------
+  function renderQuest1(item) {
+    els.questContent.innerHTML = `
+      <div class="spinner-bar" aria-label="Roleta Pronome e Tema">
+        <div class="spinner-slot spinning" id="spin-pronoun">
+          <small>Pronome</small>
+          <strong>...</strong>
+        </div>
+        <span class="spinner-plus">+</span>
+        <div class="spinner-slot spinning" id="spin-topic">
+          <small>Tema</small>
+          <strong>...</strong>
+        </div>
+      </div>
+      <p class="prompt-title">${item.prompt}</p>
+      <div class="sentence-box">
+        <span class="sentence-text">${item.sentence}</span>
+        <button class="speak-btn" type="button" id="btn-speak-q" aria-label="Ouvir frase em inglês">🔊</button>
+      </div>
+      <div class="options-grid" id="q1-options">
+        ${item.options
+          .map(
+            (opt, idx) =>
+              `<button class="option-btn" type="button" data-idx="${idx}">${opt.text}</button>`
+          )
+          .join("")}
+      </div>
+    `;
+
+    const spinPronoun = document.getElementById("spin-pronoun");
+    const spinTopic = document.getElementById("spin-topic");
+    setTimeout(() => {
+      if (!spinPronoun || !spinTopic) return;
+      spinPronoun.classList.remove("spinning");
+      spinTopic.classList.remove("spinning");
+      spinPronoun.querySelector("strong").textContent = item.spinnerPronoun;
+      spinTopic.querySelector("strong").textContent = item.spinnerTopic;
+    }, 380);
+
+    document.getElementById("btn-speak-q").addEventListener("click", () => {
+      MemoryAudio.speakEnglish(item.speak);
+    });
+
+    const buttons = els.questContent.querySelectorAll(".option-btn");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.idx);
+        const chosen = item.options[idx];
+        buttons.forEach((b, bIdx) => {
+          b.disabled = true;
+          if (item.options[bIdx].correct) b.classList.add("correct");
+        });
+
+        state.totalAttempts += 1;
+        if (chosen.correct) {
+          state.correctActions += 1;
+          applyDamage(100);
+          showFeedback("is-correct", "Feitiço acertado! (-100 HP)", item.explanation);
+        } else {
+          btn.classList.add("wrong");
+          MemoryAudio.playError();
+          setMonsterState("attacking", '"Haha! Missed!"');
+          showFeedback("is-wrong", "Quase lá! (0 HP)", item.explanation);
+        }
+      });
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // QUEST 2: Baú do Tesouro vs. Lixeira (Slides 10 e 15)
+  // ---------------------------------------------------------------------------
+  function renderQuest2(item) {
+    els.questContent.innerHTML = `
+      <p class="prompt-title">O monstro lançou esta frase! Onde ela vai?</p>
+      <div class="sentence-box">
+        <span class="sentence-text">${item.sentence}</span>
+        <button class="speak-btn" type="button" id="btn-speak-q" aria-label="Ouvir frase em inglês">🔊</button>
+      </div>
+      <div class="options-grid two-col" id="q2-judge">
+        <button class="option-btn shield-btn chest-btn" type="button" data-judge="true">
+          <span>🧰</span>
+          <span>Baú (Certa)</span>
+        </button>
+        <button class="option-btn shield-btn bin-btn" type="button" data-judge="false">
+          <span>🗑️</span>
+          <span>Lixeira (Erro)</span>
+        </button>
+      </div>
+      <div id="q2-correction-slot"></div>
+    `;
+
+    document.getElementById("btn-speak-q").addEventListener("click", () => {
+      MemoryAudio.speakEnglish(item.speak);
+    });
+
+    const judgeBtns = els.questContent.querySelectorAll("#q2-judge .option-btn");
+    judgeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const userSaidCorrect = btn.dataset.judge === "true";
+        judgeBtns.forEach((b) => (b.disabled = true));
+        state.totalAttempts += 1;
+
+        if (userSaidCorrect === item.isCorrect) {
+          btn.classList.add("correct");
+          state.correctActions += 1;
+
+          if (item.isCorrect) {
+            applyDamage(100);
+            showFeedback("is-correct", "Guardada no Baú! (-100 HP)", item.explanation);
+          } else {
+            applyDamage(50);
+            renderQuest2Correction(item);
+          }
+        } else {
+          btn.classList.add("wrong");
+          MemoryAudio.playError();
+          setMonsterState("attacking", '"Gotcha!"');
+          showFeedback("is-wrong", "O ataque passou! (0 HP)", item.explanation);
+        }
+      });
+    });
+  }
+
+  function renderQuest2Correction(item) {
+    const slot = document.getElementById("q2-correction-slot");
+    slot.innerHTML = `
+      <p class="prompt-title" style="margin-top:4px;">✏️ +50 HP: ${item.correctionPrompt}</p>
+      <div class="options-grid" style="margin-top:8px;">
+        ${item.correctionOptions
+          .map(
+            (opt, idx) =>
+              `<button class="option-btn" type="button" data-cidx="${idx}">${opt.text}</button>`
+          )
+          .join("")}
+      </div>
+    `;
+
+    const cBtns = slot.querySelectorAll(".option-btn");
+    cBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.cidx);
+        const chosen = item.correctionOptions[idx];
+        cBtns.forEach((b, bIdx) => {
+          b.disabled = true;
+          if (item.correctionOptions[bIdx].correct) b.classList.add("correct");
+        });
+
+        state.totalAttempts += 1;
+        if (chosen.correct) {
+          state.correctActions += 1;
+          applyDamage(50);
+          showFeedback("is-correct", "Contra-ataque completo! (-100 HP no total)", item.explanation);
+        } else {
+          btn.classList.add("wrong");
+          MemoryAudio.playError();
+          showFeedback(
+            "is-partial",
+            "Você achou o erro (-50 HP), mas a correção era outra:",
+            item.explanation
+          );
+        }
+      });
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // QUEST 3: The Help Board Strike (Montar frase tocando nos blocos)
+  // ---------------------------------------------------------------------------
+  function renderQuest3(item) {
+    state.builderSelected = [];
+
+    els.questContent.innerHTML = `
+      <p class="prompt-title">${item.prompt}</p>
+      <div class="sentence-box">
+        <span class="sentence-text">💬 "${item.hintPt}"</span>
+      </div>
+      <div id="builder-answer" class="builder-answer-zone">
+        <span class="builder-placeholder">Toque nas palavras abaixo na ordem certa...</span>
+      </div>
+      <div id="builder-bank" class="builder-bank"></div>
+      <div class="builder-actions">
+        <button id="btn-builder-clear" class="btn-secondary" type="button">Limpar</button>
+        <button id="btn-builder-check" class="btn-primary" type="button">⚡ Lançar Golpe!</button>
+      </div>
+    `;
+
+    const answerZone = document.getElementById("builder-answer");
+    const bankZone = document.getElementById("builder-bank");
+    const clearBtn = document.getElementById("btn-builder-clear");
+    const checkBtn = document.getElementById("btn-builder-check");
+
+    function redrawBuilder(locked) {
+      if (state.builderSelected.length === 0) {
+        answerZone.innerHTML = `<span class="builder-placeholder">Toque nas palavras abaixo na ordem certa...</span>`;
+      } else {
+        answerZone.innerHTML = state.builderSelected
+          .map(
+            (tokenIdx, pos) =>
+              `<button class="word-chip selected" type="button" data-pos="${pos}" ${
+                locked ? "disabled" : ""
+              }>${item.shuffledTokens[tokenIdx]}</button>`
+          )
+          .join("");
+
+        if (!locked) {
+          answerZone.querySelectorAll(".word-chip").forEach((chip) => {
+            chip.addEventListener("click", () => {
+              const pos = Number(chip.dataset.pos);
+              state.builderSelected.splice(pos, 1);
+              redrawBuilder(false);
+            });
+          });
+        }
+      }
+
+      bankZone.innerHTML = item.shuffledTokens
+        .map((word, idx) => {
+          const isUsed = state.builderSelected.includes(idx);
+          return `<button class="word-chip ${isUsed ? "used" : ""}" type="button" data-tidx="${idx}" ${
+            isUsed || locked ? "disabled" : ""
+          }>${word}</button>`;
+        })
+        .join("");
+
+      if (!locked) {
+        bankZone.querySelectorAll(".word-chip:not(.used)").forEach((chip) => {
+          chip.addEventListener("click", () => {
+            const tidx = Number(chip.dataset.tidx);
+            state.builderSelected.push(tidx);
+            redrawBuilder(false);
+          });
+        });
+      }
+    }
+
+    clearBtn.addEventListener("click", () => {
+      state.builderSelected = [];
+      redrawBuilder(false);
+    });
+
+    checkBtn.addEventListener("click", () => {
+      if (state.builderSelected.length < item.targetTokens.length) {
+        showFeedback(
+          "is-partial",
+          "Faltam palavras!",
+          "Use todas as palavras disponíveis para montar a frase completa."
+        );
+        els.btnNext.classList.add("hidden");
+        return;
+      }
+
+      els.btnNext.classList.remove("hidden");
+      clearBtn.disabled = true;
+      checkBtn.disabled = true;
+      redrawBuilder(true);
+
+      const userSentence = state.builderSelected
+        .map((idx) => item.shuffledTokens[idx])
+        .join(" ");
+      const targetSentence = item.targetTokens.join(" ");
+
+      state.totalAttempts += 1;
+      if (userSentence === targetSentence) {
+        state.correctActions += 1;
+        applyDamage(100);
+        MemoryAudio.speakEnglish(item.speak);
+        showFeedback("is-correct", "Golpe certeiro! (-100 HP)", item.explanation);
+      } else {
+        MemoryAudio.playError();
+        setMonsterState("attacking", '"Wrong order!"');
+        showFeedback(
+          "is-wrong",
+          `Ordem esperada: "${targetSentence}"`,
+          item.explanation
+        );
+      }
+    });
+
+    redrawBuilder(false);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Navegação e Tela Final
+  // ---------------------------------------------------------------------------
+  function advanceStep() {
+    els.btnNext.classList.remove("hidden");
+
+    // Se o monstro já chegou a 0 HP, vitória imediata!
+    if (state.hp <= 0) {
+      finishGame();
+      return;
+    }
+
+    const currentList =
+      state.questIndex === 1
+        ? state.deck.q1
+        : state.questIndex === 2
+        ? state.deck.q2
+        : state.questIndex === 3
+        ? state.deck.q3
+        : state.deck.extras;
+
+    if (state.stepIndex + 1 < currentList.length) {
+      state.stepIndex += 1;
+      renderCurrentStep();
+    } else if (state.questIndex < 3) {
+      state.questIndex += 1;
+      state.stepIndex = 0;
+      renderCurrentStep();
+    } else if (state.questIndex === 3 && state.hp > 0 && state.deck.extras.length > 0) {
+      // Entram até 5 questões extras se o monstro ainda sobreviveu após a Quest 3
+      state.questIndex = 4;
+      state.stepIndex = 0;
+      renderCurrentStep();
+    } else {
+      finishGame();
+    }
+  }
+
+  function finishGame() {
+    showScreen("result");
+    updateHud();
+
+    const damageDealt = MAX_HP - state.hp;
+    const accuracy =
+      state.totalAttempts > 0
+        ? Math.round((state.correctActions / state.totalAttempts) * 100)
+        : 0;
+
+    els.statDamage.textContent = String(damageDealt);
+    els.statHpLeft.textContent = String(state.hp);
+    els.statAccuracy.textContent = `${accuracy}%`;
+
+    if (state.hp === 0) {
+      els.resultMonsterSlot.innerHTML = MemorySprites.renderMemoryEater("defeated");
+      els.resultBadge.textContent = "🏆 VICTORY! LEVEL UP!";
+      els.resultBadge.classList.remove("escaped");
+      els.resultTitle.textContent = "Você derrotou o Memory Eater!";
+      els.resultMessage.textContent =
+        "Parabéns! Suas memórias de Present Simple estão protegidas e o monstro foi vencido.";
+      MemoryAudio.playVictory();
+    } else {
+      els.resultMonsterSlot.innerHTML = MemorySprites.renderMemoryEater("attacking");
+      els.resultBadge.textContent = `💀 DERROTA! SOBROU ${state.hp} HP`;
+      els.resultBadge.classList.add("escaped");
+      els.resultTitle.textContent = "Você perdeu! O Memory Eater sobreviveu!";
+      els.resultMessage.textContent =
+        `Mesmo com os golpes extras, o monstro resistiu com ${state.hp} HP e escapou! Revise o resumo abaixo e tente uma revanche.`;
+      MemoryAudio.playError();
+    }
+  }
+
+  // Eventos globais
+  els.btnTutorial.addEventListener("click", startTutorial);
+  els.btnSkipTut.addEventListener("click", startNewGame);
+  els.btnTutPrev.addEventListener("click", () => {
+    if (state.tutStep > 0) {
+      state.tutStep -= 1;
+      renderTutorialStep();
+    }
+  });
+  els.btnTutNext.addEventListener("click", () => {
+    if (state.tutStep < tutorialSteps.length - 1) {
+      state.tutStep += 1;
+      renderTutorialStep();
+    } else {
+      startNewGame();
+    }
+  });
+
+  els.btnStart.addEventListener("click", startNewGame);
+  els.btnReplay.addEventListener("click", startNewGame);
+  els.btnNext.addEventListener("click", advanceStep);
+
+  els.btnSound.addEventListener("click", () => {
+    const isMuted = MemoryAudio.toggleMute();
+    els.btnSound.textContent = isMuted ? "🔇" : "🔊";
+  });
+
+  function openHelpModal() {
+    const isQuest3 = state.questIndex === 3 && screens.game.classList.contains("active");
+    if (isQuest3) {
+      showFeedback(
+        "is-partial",
+        "Help Board bloqueado!",
+        "Na Quest 3 (Desafio de Memória), tente montar a frase sem consulta, como na sala de aula!"
+      );
+      els.btnNext.classList.add("hidden");
+      return;
+    }
+    els.helpModal.classList.remove("hidden");
+  }
+
+  function closeHelpModal() {
+    els.helpModal.classList.add("hidden");
+  }
+
+  els.btnHelpBoard.addEventListener("click", openHelpModal);
+  els.btnCloseHelp.addEventListener("click", closeHelpModal);
+  els.helpBackdrop.addEventListener("click", closeHelpModal);
+
+  // Render inicial da tela de boas-vindas
+  els.startMonsterSlot.innerHTML = MemorySprites.renderMemoryEater("idle");
+})();
