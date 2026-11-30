@@ -77,6 +77,14 @@
         <button id="btn-start" class="btn-secondary btn-full" type="button">
           ⚔️ Pular Tutorial e Ir Direto para a Batalha
         </button>
+        <div class="install-box" id="install-box">
+          <button id="btn-install-app" class="install-app-btn" type="button">
+            📲 Instalar App no Celular / PC
+          </button>
+          <span id="install-hint" class="install-hint">
+            Compatível com Android, iPhone (Safari) e Desktop
+          </span>
+        </div>
         <p class="credit-note">
           Projeto FECIT 2026 — Escola Municipal Santos Dumont<br>
           Baseado na aula do 6º Ano C e no acervo de Simple Present
@@ -199,6 +207,31 @@
         </button>
       </div>
     </main>
+
+    <!-- MODAL DE INSTRUÇÕES DE INSTALAÇÃO (FALLBACK IOS / DESKTOP) -->
+    <div id="install-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+      <div class="modal-backdrop" id="install-backdrop"></div>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="install-modal-title">📲 Instalar Memory Eater como App</h3>
+          <button id="btn-close-install" class="icon-btn" type="button" aria-label="Fechar instruções">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="help-rule">
+            <strong>🤖 Android (Chrome / Edge)</strong>
+            <p>Toque no menu <code>⋮</code> no canto superior direito e escolha <strong>“Instalar aplicativo”</strong> ou <strong>“Adicionar à tela inicial”</strong>.</p>
+          </div>
+          <div class="help-rule">
+            <strong>🍎 iPhone / iPad (Safari)</strong>
+            <p>Toque no ícone de <strong>Compartilhar (↑)</strong> na barra do Safari e selecione <strong>“Adicionar à Tela de Início”</strong>.</p>
+          </div>
+          <div class="help-rule">
+            <strong>💻 Computador (Chrome / Edge)</strong>
+            <p>Clique no ícone de instalação <code>⊕</code> na barra de endereço do navegador.</p>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- MODAL DO HELP BOARD -->
     <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">

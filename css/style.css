@@ -1135,3 +1135,47 @@ code {
     font-size: 0.74rem;
   }
 }
+
+/* Botão de Instalação PWA */
+.install-box {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.install-box.hidden {
+  display: none;
+}
+
+.install-app-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px dashed rgba(255, 183, 38, 0.55);
+  background: rgba(255, 183, 38, 0.1);
+  color: var(--fecit-yellow);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.install-app-btn:active {
+  transform: scale(0.97);
+}
+
+.install-app-btn.installed {
+  border-style: solid;
+  border-color: var(--success);
+  background: var(--success-bg);
+  color: #dcfce7;
+}
+
+.install-hint {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}

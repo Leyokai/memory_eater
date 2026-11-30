@@ -838,6 +838,63 @@
   els.btnCloseHelp.addEventListener("click", closeHelpModal);
   els.helpBackdrop.addEventListener("click", closeHelpModal);
 
+  // Instalação PWA (Botão explícito + fallback iOS/Desktop)
+  let deferredInstallPrompt = null;
+  const installBox = document.getElementById("install-box");
+  const installBtn = document.getElementById("btn-install-app");
+  const installHint = document.getElementById("install-hint");
+  const installModal = document.getElementById("install-modal");
+  const installBackdrop = document.getElementById("install-backdrop");
+  const btnCloseInstall = document.getElementById("btn-close-install");
+
+  const isStandalone =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+
+  if (isStandalone && installBox) {
+    installBox.classList.add("hidden");
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (installBtn) installBtn.textContent = "📲 Instalar Aplicativo Agora";
+    if (installHint) installHint.textContent = "Pronto para instalar com 1 clique neste dispositivo!";
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    if (installBtn) {
+      installBtn.classList.add("installed");
+      installBtn.textContent = "✓ App Instalado!";
+    }
+    if (installHint) installHint.textContent = "O jogo já está na sua tela inicial.";
+  });
+
+  function openInstallModal() {
+    if (installModal) installModal.classList.remove("hidden");
+  }
+
+  function closeInstallModal() {
+    if (installModal) installModal.classList.add("hidden");
+  }
+
+  if (installBtn) {
+    installBtn.addEventListener("click", () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(() => {
+          deferredInstallPrompt = null;
+        });
+      } else {
+        openInstallModal();
+      }
+    });
+  }
+
+  if (btnCloseInstall) btnCloseInstall.addEventListener("click", closeInstallModal);
+  if (installBackdrop) installBackdrop.addEventListener("click", closeInstallModal);
+
   // Render inicial da tela de boas-vindas
   els.startMonsterSlot.innerHTML = MemorySprites.renderMemoryEater("idle");
 
