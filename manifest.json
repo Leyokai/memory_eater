@@ -1,0 +1,27 @@
+{
+  "name": "The Memory Eater — Present Simple Quest",
+  "short_name": "Memory Eater",
+  "description": "Jogo educativo mobile-first de RPG para praticar o Present Simple em inglês. Projeto V FECIT 2026 — E.M. Santos Dumont.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#10203E",
+  "theme_color": "#10203E",
+  "orientation": "portrait-primary",
+  "lang": "pt-BR",
+  "categories": ["education", "games"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -8,13 +8,16 @@
   const state = {
     hp: MAX_HP,
     xp: 0,
-    questIndex: 1, // 1, 2, 3
+    combo: 0,
+    questionsPlayed: 0,
+    questIndex: 1, // 1, 2, 3, 4 (extras)
     stepIndex: 0,
-    tutStep: 0, // 0, 1, 2
+    tutStep: 0,
     totalAttempts: 0,
     correctActions: 0,
     deck: null,
-    builderSelected: []
+    builderSelected: [],
+    feedbackSpeakText: ""
   };
 
   // Referências de DOM
@@ -32,6 +35,7 @@
     hpSegments: document.getElementById("hp-segments"),
     hpText: document.getElementById("hud-hp-text"),
     questLabel: document.getElementById("hud-quest-label"),
+    comboBadge: document.getElementById("hud-combo"),
     scoreBadge: document.getElementById("hud-score"),
     stepTitle: document.getElementById("hud-step-title"),
     stepCounter: document.getElementById("hud-step-counter"),
@@ -42,10 +46,12 @@
     feedbackIcon: document.getElementById("feedback-icon"),
     feedbackTitle: document.getElementById("feedback-title"),
     feedbackText: document.getElementById("feedback-text"),
+    btnFeedbackSpeak: document.getElementById("btn-feedback-speak"),
     btnNext: document.getElementById("btn-next"),
     btnTutorial: document.getElementById("btn-tutorial"),
     btnStart: document.getElementById("btn-start"),
     btnReplay: document.getElementById("btn-replay"),
+    btnReplayTut: document.getElementById("btn-replay-tut"),
     btnSound: document.getElementById("btn-sound"),
     btnHelpBoard: document.getElementById("btn-help-board"),
     btnCloseHelp: document.getElementById("btn-close-help"),
@@ -61,7 +67,8 @@
     resultMessage: document.getElementById("result-message"),
     statDamage: document.getElementById("stat-damage"),
     statHpLeft: document.getElementById("stat-hp-left"),
-    statAccuracy: document.getElementById("stat-accuracy")
+    statAccuracy: document.getElementById("stat-accuracy"),
+    statRounds: document.getElementById("stat-rounds")
   };
 
   function showScreen(name) {
@@ -276,11 +283,26 @@
     }
   }
 
+  function vibrateDevice(pattern) {
+    if (navigator && typeof navigator.vibrate === "function") {
+      try {
+        navigator.vibrate(pattern);
+      } catch (_) {}
+    }
+  }
+
   function updateHud() {
     els.hpText.textContent = `${state.hp} / ${MAX_HP} HP`;
     els.hpSegments.setAttribute("aria-valuenow", String(state.hp));
     MemorySprites.renderHpSegments(els.hpSegments, state.hp, MAX_HP);
     els.scoreBadge.textContent = `⚡ ${state.xp} XP`;
+
+    if (state.combo >= 2) {
+      els.comboBadge.textContent = `🔥 ${state.combo}x`;
+      els.comboBadge.classList.remove("hidden");
+    } else {
+      els.comboBadge.classList.add("hidden");
+    }
 
     const isQuest3 = state.questIndex === 3 && screens.game.classList.contains("active");
     els.btnHelpBoard.classList.toggle("locked", isQuest3);
@@ -293,7 +315,9 @@
     if (amount <= 0) return;
     state.hp = Math.max(0, state.hp - amount);
     state.xp += amount;
+    state.combo += 1;
     updateHud();
+    vibrateDevice(35);
 
     els.damageFloat.textContent = `-${amount} HP!`;
     els.damageFloat.classList.remove("show");
@@ -304,12 +328,21 @@
     MemoryAudio.playHit();
   }
 
-  function showFeedback(kind, title, text) {
+  function registerMiss() {
+    state.combo = 0;
+    updateHud();
+    vibrateDevice([40, 35, 40]);
+    MemoryAudio.playError();
+  }
+
+  function showFeedback(kind, title, text, speakText) {
     els.feedbackBox.className = `feedback-box ${kind}`;
     els.feedbackIcon.textContent =
       kind === "is-correct" ? "✅" : kind === "is-partial" ? "🛡️" : "💥";
     els.feedbackTitle.textContent = title;
     els.feedbackText.textContent = text;
+    state.feedbackSpeakText = speakText || "";
+    els.btnFeedbackSpeak.classList.toggle("hidden", !state.feedbackSpeakText);
     els.feedbackBox.classList.remove("hidden");
   }
 
@@ -320,6 +353,8 @@
   function startNewGame() {
     state.hp = MAX_HP;
     state.xp = 0;
+    state.combo = 0;
+    state.questionsPlayed = 0;
     state.questIndex = 1;
     state.stepIndex = 0;
     state.totalAttempts = 0;
@@ -335,6 +370,7 @@
   function renderCurrentStep() {
     hideFeedback();
     updateHud();
+    state.questionsPlayed += 1;
 
     if (state.questIndex === 1) {
       const list = state.deck.q1;
@@ -374,6 +410,13 @@
         renderQuest2(item);
       } else {
         renderQuest3(item);
+      }
+
+      if (state.stepIndex === 0) {
+        const banner = document.createElement("div");
+        banner.className = "extra-banner";
+        banner.innerHTML = `<strong>⚠️ O Memory Eater resistiu com ${state.hp} HP!</strong>Você ganhou até ${list.length} Golpes Extras para derrotá-lo antes que escape.`;
+        els.questContent.prepend(banner);
       }
     }
   }
@@ -437,12 +480,12 @@
         if (chosen.correct) {
           state.correctActions += 1;
           applyDamage(100);
-          showFeedback("is-correct", "Feitiço acertado! (-100 HP)", item.explanation);
+          showFeedback("is-correct", "Feitiço acertado! (-100 HP)", item.explanation, item.speak);
         } else {
           btn.classList.add("wrong");
-          MemoryAudio.playError();
+          registerMiss();
           setMonsterState("attacking", '"Haha! Missed!"');
-          showFeedback("is-wrong", "Quase lá! (0 HP)", item.explanation);
+          showFeedback("is-wrong", "Quase lá! (0 HP)", item.explanation, item.speak);
         }
       });
     });
@@ -488,14 +531,14 @@
 
           if (item.isCorrect) {
             applyDamage(100);
-            showFeedback("is-correct", "Guardada no Baú! (-100 HP)", item.explanation);
+            showFeedback("is-correct", "Guardada no Baú! (-100 HP)", item.explanation, item.speak);
           } else {
             applyDamage(50);
             renderQuest2Correction(item);
           }
         } else {
           btn.classList.add("wrong");
-          MemoryAudio.playError();
+          registerMiss();
           setMonsterState("attacking", '"Gotcha!"');
           showFeedback("is-wrong", "O ataque passou! (0 HP)", item.explanation);
         }
@@ -506,7 +549,8 @@
   function renderQuest2Correction(item) {
     const slot = document.getElementById("q2-correction-slot");
     slot.innerHTML = `
-      <p class="prompt-title" style="margin-top:4px;">✏️ +50 HP: ${item.correctionPrompt}</p>
+      <span class="q2-step-badge">🛡️ -50 HP garantidos! Corrija para causar mais -50 HP:</span>
+      <p class="prompt-title" style="margin-top:4px;">✏️ ${item.correctionPrompt}</p>
       <div class="options-grid" style="margin-top:8px;">
         ${item.correctionOptions
           .map(
@@ -528,17 +572,19 @@
         });
 
         state.totalAttempts += 1;
+        const correctSpeak = item.correctionOptions.find((o) => o.correct)?.text || "";
         if (chosen.correct) {
           state.correctActions += 1;
           applyDamage(50);
-          showFeedback("is-correct", "Contra-ataque completo! (-100 HP no total)", item.explanation);
+          showFeedback("is-correct", "Contra-ataque completo! (-100 HP no total)", item.explanation, correctSpeak);
         } else {
           btn.classList.add("wrong");
-          MemoryAudio.playError();
+          registerMiss();
           showFeedback(
             "is-partial",
             "Você achou o erro (-50 HP), mas a correção era outra:",
-            item.explanation
+            item.explanation,
+            correctSpeak
           );
         }
       });
@@ -646,14 +692,15 @@
         state.correctActions += 1;
         applyDamage(100);
         MemoryAudio.speakEnglish(item.speak);
-        showFeedback("is-correct", "Golpe certeiro! (-100 HP)", item.explanation);
+        showFeedback("is-correct", "Golpe certeiro! (-100 HP)", item.explanation, item.speak);
       } else {
-        MemoryAudio.playError();
+        registerMiss();
         setMonsterState("attacking", '"Wrong order!"');
         showFeedback(
           "is-wrong",
           `Ordem esperada: "${targetSentence}"`,
-          item.explanation
+          item.explanation,
+          item.speak
         );
       }
     });
@@ -712,6 +759,10 @@
     els.statDamage.textContent = String(damageDealt);
     els.statHpLeft.textContent = String(state.hp);
     els.statAccuracy.textContent = `${accuracy}%`;
+    els.statRounds.textContent =
+      state.questionsPlayed > 10
+        ? `Partida concluída em ${state.questionsPlayed} questões (com Golpe Extra).`
+        : `Partida concluída em ${state.questionsPlayed} questões.`;
 
     if (state.hp === 0) {
       els.resultMonsterSlot.innerHTML = MemorySprites.renderMemoryEater("defeated");
@@ -752,7 +803,13 @@
 
   els.btnStart.addEventListener("click", startNewGame);
   els.btnReplay.addEventListener("click", startNewGame);
+  els.btnReplayTut.addEventListener("click", startTutorial);
   els.btnNext.addEventListener("click", advanceStep);
+  els.btnFeedbackSpeak.addEventListener("click", () => {
+    if (state.feedbackSpeakText) {
+      MemoryAudio.speakEnglish(state.feedbackSpeakText);
+    }
+  });
 
   els.btnSound.addEventListener("click", () => {
     const isMuted = MemoryAudio.toggleMute();
@@ -783,4 +840,11 @@
 
   // Render inicial da tela de boas-vindas
   els.startMonsterSlot.innerHTML = MemorySprites.renderMemoryEater("idle");
+
+  // Registro do Service Worker (PWA instalável no celular)
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
 })();
