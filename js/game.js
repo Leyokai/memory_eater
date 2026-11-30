@@ -54,6 +54,9 @@
     btnStart: document.getElementById("btn-start"),
     btnReplay: document.getElementById("btn-replay"),
     btnReplayTut: document.getElementById("btn-replay-tut"),
+    btnResultHome: document.getElementById("btn-result-home"),
+    btnHomeTop: document.getElementById("btn-home-top"),
+    brandHome: document.getElementById("brand-home"),
     btnSound: document.getElementById("btn-sound"),
     btnHelpBoard: document.getElementById("btn-help-board"),
     btnCloseHelp: document.getElementById("btn-close-help"),
@@ -77,6 +80,18 @@
     Object.keys(screens).forEach((key) => {
       screens[key].classList.toggle("active", key === name);
     });
+    if (els.btnHomeTop) {
+      els.btnHomeTop.classList.toggle("hidden", name === "start");
+    }
+    const installTop = document.getElementById("btn-install-top");
+    if (installTop && !isStandalone) {
+      installTop.classList.toggle("hidden", name !== "start");
+    }
+    updateHud();
+  }
+
+  function goHome() {
+    showScreen("start");
   }
 
   // ---------------------------------------------------------------------------
@@ -822,6 +837,17 @@
   els.btnStart.addEventListener("click", startNewGame);
   els.btnReplay.addEventListener("click", startNewGame);
   els.btnReplayTut.addEventListener("click", startTutorial);
+  if (els.btnResultHome) els.btnResultHome.addEventListener("click", goHome);
+  if (els.btnHomeTop) els.btnHomeTop.addEventListener("click", goHome);
+  if (els.brandHome) {
+    els.brandHome.addEventListener("click", goHome);
+    els.brandHome.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        goHome();
+      }
+    });
+  }
   els.btnNext.addEventListener("click", advanceStep);
   els.btnFeedbackSpeak.addEventListener("click", () => {
     if (state.feedbackSpeakText) {

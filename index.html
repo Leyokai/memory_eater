@@ -16,11 +16,14 @@
   <div class="app-shell">
     <!-- Barra Superior Compacta -->
     <header class="topbar">
-      <div class="brand">
+      <div class="brand" id="brand-home" role="button" tabindex="0" title="Voltar à página inicial">
         <span class="brand-badge">FECIT 2026</span>
         <span class="brand-title">Memory Eater</span>
       </div>
       <div class="topbar-actions">
+        <button id="btn-home-top" class="icon-btn hidden" type="button" aria-label="Voltar ao Início" title="Página Inicial">
+          🏠
+        </button>
         <button id="btn-install-top" class="icon-btn" type="button" aria-label="Instalar App" title="Instalar App">
           📲 <span class="btn-label-sm">Instalar</span>
         </button>
@@ -213,6 +216,9 @@
         </button>
         <button id="btn-replay-tut" class="btn-secondary btn-full" type="button">
           📘 Rever Tutorial
+        </button>
+        <button id="btn-result-home" class="btn-secondary btn-full" type="button">
+          🏠 Voltar à Página Inicial
         </button>
       </div>
     </main>
