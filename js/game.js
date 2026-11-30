@@ -30,6 +30,8 @@
 
   const els = {
     startMonsterSlot: document.getElementById("start-monster-slot"),
+    heroPartySlot: document.getElementById("hero-party-slot"),
+    attackBeam: document.getElementById("attack-beam"),
     battleMonsterSlot: document.getElementById("battle-monster-slot"),
     resultMonsterSlot: document.getElementById("result-monster-slot"),
     hpSegments: document.getElementById("hp-segments"),
@@ -276,6 +278,19 @@
   // ---------------------------------------------------------------------------
   // ARENA DE BATALHA
   // ---------------------------------------------------------------------------
+  function setHeroState(heroState) {
+    if (els.heroPartySlot) {
+      els.heroPartySlot.innerHTML = MemorySprites.renderHeroParty(heroState);
+    }
+  }
+
+  function fireAttackBeam() {
+    if (!els.attackBeam) return;
+    els.attackBeam.classList.remove("fire");
+    void els.attackBeam.offsetWidth;
+    els.attackBeam.classList.add("fire");
+  }
+
   function setMonsterState(monsterState, speechText) {
     els.battleMonsterSlot.innerHTML = MemorySprites.renderMemoryEater(monsterState);
     if (speechText) {
@@ -324,6 +339,8 @@
     void els.damageFloat.offsetWidth;
     els.damageFloat.classList.add("show");
 
+    setHeroState("attack");
+    fireAttackBeam();
     setMonsterState("hit", amount >= 100 ? '"Ouch! My memories!"' : '"Arrgh!"');
     MemoryAudio.playHit();
   }
@@ -332,6 +349,7 @@
     state.combo = 0;
     updateHud();
     vibrateDevice([40, 35, 40]);
+    setHeroState("hit");
     MemoryAudio.playError();
   }
 
@@ -370,6 +388,7 @@
   function renderCurrentStep() {
     hideFeedback();
     updateHud();
+    setHeroState("idle");
     state.questionsPlayed += 1;
 
     if (state.questIndex === 1) {

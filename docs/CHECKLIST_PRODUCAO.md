@@ -23,10 +23,10 @@ Documento vivo de acompanhamento para finalizar o jogo antes da apresentação n
 - [x] **Rever as cores do app** para deixá-las ainda mais próximas às cores oficiais da FECIT (comparando diretamente com o banner e cabeçalho oficial: `#2E3192`, `#1B3870`, `#FFB726`, `#FFCB00`, `#E5E6E8` e `#F4F6FA`).
 
 ### 2. Arena de Batalha Estilo *Final Fantasy* (JRPG)
-- [ ] **Rever o layout da arena de batalha** para seguir o estilo clássico de *Final Fantasy*:
-  - [ ] **Herói(s) na esquerda** e **Memory Eater na direita** (batalha frente a frente na horizontal, adaptada para tela de celular).
-  - [ ] **Animações de turno** (herói avança/lança magia para a direita; monstro contra-ataca para a esquerda; número de dano flutuando sobre o alvo).
-  - [ ] **Caixa de status/comandos** inspirada no menu clássico azul de RPG (com borda clara/dourada FECIT).
+- [x] **Rever o layout da arena de batalha** para seguir o estilo clássico de *Final Fantasy*:
+  - [x] **Herói(s) na esquerda** e **Memory Eater na direita** (batalha frente a frente na horizontal, adaptada para tela de celular).
+  - [x] **Animações de turno** (herói avança/lança magia para a direita; monstro contra-ataca para a esquerda; número de dano flutuando sobre o alvo).
+  - [x] **Caixa de status/comandos** inspirada no menu clássico azul de RPG (com borda clara/dourada FECIT).
 - [ ] Definir e produzir a(s) sprite(s) do(s) **Herói(s)** (ex.: `hero-idle.png`, `hero-attack.png`, `hero-hit.png`).
 
 ### 3. Revisão Pedagógica das Questões

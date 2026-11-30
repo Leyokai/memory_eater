@@ -1,9 +1,69 @@
 // =============================================================================
-// Sprites SVG Animados — The Memory Eater
-// Inspirado no desenho original do quadro branco (6º Ano C / 7º Ano B)
+// Sprites SVG Animados — Arena Estilo Final Fantasy (Heróis Esq. vs Monstro Dir.)
 // =============================================================================
 
 window.MemorySprites = (function () {
+  function renderHeroParty(state) {
+    const currentState = state || "idle";
+    const isAttack = currentState === "attack";
+    const isHit = currentState === "hit";
+
+    const swordAngle = isAttack ? "rotate(-28 72 82)" : "rotate(0 72 82)";
+    const wandGlow = isAttack
+      ? `<circle cx="118" cy="56" r="10" fill="#FFCB00" opacity="0.85"/>
+         <circle cx="118" cy="56" r="5" fill="#FFFFFF"/>`
+      : "";
+
+    return `
+      <svg class="hero-svg state-${currentState}" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Heróis Guardiões">
+        <!-- Sombras no chão -->
+        <ellipse cx="86" cy="118" rx="22" ry="6" fill="rgba(6, 14, 30, 0.55)"/>
+        <ellipse cx="46" cy="134" rx="22" ry="6" fill="rgba(6, 14, 30, 0.55)"/>
+
+        <!-- HERÓI 1 (Fundo / Estudante Guerreiro - Azul & Dourado FECIT) -->
+        <g transform="translate(52, 34)">
+          <!-- Capa -->
+          <path d="M18 32 L6 66 L26 62 Z" fill="#1B3870" stroke="#FFB726" stroke-width="2"/>
+          <!-- Corpo -->
+          <rect x="18" y="34" width="24" height="30" rx="6" fill="#2E3192" stroke="#E5E6E8" stroke-width="2"/>
+          <!-- Pernas -->
+          <line x1="24" y1="64" x2="22" y2="80" stroke="#10203E" stroke-width="5" stroke-linecap="round"/>
+          <line x1="36" y1="64" x2="38" y2="80" stroke="#10203E" stroke-width="5" stroke-linecap="round"/>
+          <!-- Cabeça -->
+          <circle cx="30" cy="20" r="13" fill="#fde68a" stroke="#10203E" stroke-width="2.5"/>
+          <!-- Elmo / Faixa Dourada -->
+          <path d="M17 18 Q30 4 43 18 Z" fill="#FFB726" stroke="#10203E" stroke-width="2"/>
+          <!-- Olho olhando para a direita -->
+          <circle cx="36" cy="21" r="2.2" fill="#10203E"/>
+          <!-- Espada / Caneta Mágica apontada para o monstro -->
+          <g transform="${swordAngle}">
+            <line x1="40" y1="46" x2="62" y2="28" stroke="#E5E6E8" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="38" y1="42" x2="45" y2="50" stroke="#FFB726" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <!-- HERÓI 2 (Frente / Mago do Conhecimento - Chapéu & Cajado) -->
+        <g transform="translate(12, 54)">
+          <!-- Túnica -->
+          <path d="M16 34 L42 34 L46 68 L12 68 Z" fill="#2C569E" stroke="#FFCB00" stroke-width="2"/>
+          <!-- Cabeça -->
+          <circle cx="29" cy="22" r="12" fill="#10203E"/>
+          <!-- Olhos brilhantes estilo Black Mage -->
+          <circle cx="32" cy="22" r="2.3" fill="#FFCB00"/>
+          <circle cx="38" cy="22" r="2.3" fill="#FFCB00"/>
+          <!-- Chapéu Pontudo -->
+          <path d="M10 18 L48 18 L29 -4 Z" fill="#FFB726" stroke="#10203E" stroke-width="2"/>
+          <!-- Cajado -->
+          <line x1="46" y1="22" x2="46" y2="70" stroke="#fde68a" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="46" cy="18" r="5" fill="#38bdf8" stroke="#FFFFFF" stroke-width="1.5"/>
+        </g>
+
+        ${wandGlow}
+        ${isHit ? '<circle cx="62" cy="84" r="24" fill="rgba(239, 68, 68, 0.28)"/>' : ""}
+      </svg>
+    `;
+  }
+
   function renderMemoryEater(state) {
     const currentState = state || "idle";
     const isHit = currentState === "hit";
@@ -19,13 +79,14 @@ window.MemorySprites = (function () {
       : isHit
       ? `
         <circle cx="100" cy="74" r="18" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
-        <path d="M92 68 L104 74 L92 80" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M108 68 L96 74 L108 80" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
       `
       : `
         <circle cx="100" cy="74" r="19" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
-        <circle cx="${isAttacking ? 104 : 100}" cy="74" r="9" fill="${isAttacking ? "#dc2626" : "#312e81"}"/>
-        <circle cx="104" cy="70" r="3.5" fill="#ffffff"/>
-        ${isAttacking ? '<path d="M78 52 L122 58" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>' : ""}
+        <!-- Pupila olhando para a esquerda (para os heróis) -->
+        <circle cx="${isAttacking ? 93 : 96}" cy="74" r="9" fill="${isAttacking ? "#dc2626" : "#312e81"}"/>
+        <circle cx="94" cy="70" r="3.5" fill="#ffffff"/>
+        ${isAttacking ? '<path d="M78 58 L122 52" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>' : ""}
       `;
 
     const snareOverlay = isSnared
@@ -72,7 +133,7 @@ window.MemorySprites = (function () {
         <path d="M56 98 Q36 92 32 76" stroke="#4f46e5" stroke-width="9" fill="none" stroke-linecap="round"/>
         <path d="M144 98 Q164 96 168 112" stroke="#4f46e5" stroke-width="9" fill="none" stroke-linecap="round"/>
 
-        <!-- Orbe de Memória roubada na mão esquerda -->
+        <!-- Orbe de Memória roubada -->
         <circle cx="30" cy="68" r="11" fill="rgba(56, 189, 248, 0.28)" stroke="#38bdf8" stroke-width="2"/>
         <text x="30" y="72" text-anchor="middle" font-size="10" font-weight="bold" fill="#e0f2fe">ABC</text>
 
@@ -95,7 +156,7 @@ window.MemorySprites = (function () {
 
   function renderHpSegments(container, currentHp, maxHp) {
     const totalSegments = 10;
-    const perSeg = maxHp / totalSegments; // 100 HP por bloco
+    const perSeg = maxHp / totalSegments;
     let html = "";
     for (let i = 0; i < totalSegments; i++) {
       const segMin = i * perSeg;
@@ -112,6 +173,7 @@ window.MemorySprites = (function () {
   }
 
   return {
+    renderHeroParty,
     renderMemoryEater,
     renderHpSegments
   };

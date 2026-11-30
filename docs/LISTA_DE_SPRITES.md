@@ -26,6 +26,18 @@ Inspirado no desenho do quadro branco da aula (monstrinho de **1 olho central**,
 
 ---
 
+## 1B. Heróis Guardiões — Lado Esquerdo da Arena (3 sprites)
+Para a batalha estilo *Final Fantasy* (olhando para a **direita**, em direção ao monstro).  
+**Tamanho sugerido:** `512 × 512 px`
+
+| Arquivo | Estado no Jogo | Descrição Visual Sugerida |
+| :--- | :--- | :--- |
+| `hero/hero-idle.png` | **Posição de Batalha** | Estudante/Guardião (ou dupla de heróis) em guarda, pronto para atacar. |
+| `hero/hero-attack.png` | **Atacando / Lançando Magia** | Avançando para a direita com espada/cajado/livro brilhando. |
+| `hero/hero-hit.png` | **Levando Dano** | Recuando brevemente quando o jogador erra a questão. |
+
+---
+
 ## 2. Tutorial — As 10 Ações dos Slides 7, 8 e 9 (10 sprites)
 Recriação dos **10 verbos ilustrados** na sequência de regras ortográficas do *Present Simple* (`he/she/it`).  
 **Tamanho sugerido:** `256 × 256 px`
