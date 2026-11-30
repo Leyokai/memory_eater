@@ -232,6 +232,10 @@ html, body {
   font-size: 1.02rem;
   font-weight: 800;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   box-shadow: 0 8px 20px rgba(255, 183, 38, 0.28);
   transition: transform 0.12s ease, filter 0.15s ease;
 }
