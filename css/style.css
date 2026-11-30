@@ -1382,3 +1382,17 @@ code {
 .icon-btn.hidden {
   display: none;
 }
+
+/* Alinhamento de ícones em botões secundários e estado mudo */
+.btn-secondary,
+.install-app-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+#btn-sound.is-muted .ui-icon-sm {
+  opacity: 0.4;
+  filter: grayscale(1);
+}

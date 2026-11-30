@@ -857,7 +857,8 @@
 
   els.btnSound.addEventListener("click", () => {
     const isMuted = MemoryAudio.toggleMute();
-    els.btnSound.textContent = isMuted ? "🔇" : "🔊";
+    els.btnSound.classList.toggle("is-muted", isMuted);
+    els.btnSound.title = isMuted ? "Som desativado (tocar para ativar)" : "Som ativado";
   });
 
   function openHelpModal() {
@@ -886,6 +887,7 @@
   let deferredInstallPrompt = null;
   const installBox = document.getElementById("install-box");
   const installBtn = document.getElementById("btn-install-app");
+  const installBtnLabel = document.getElementById("install-btn-label");
   const installTopBtn = document.getElementById("btn-install-top");
   const installHint = document.getElementById("install-hint");
   const installModal = document.getElementById("install-modal");
@@ -904,16 +906,14 @@
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferredInstallPrompt = e;
-    if (installBtn) installBtn.textContent = "📲 Instalar Aplicativo Agora";
+    if (installBtnLabel) installBtnLabel.textContent = "Instalar Aplicativo Agora";
     if (installHint) installHint.textContent = "Pronto para instalar com 1 clique neste dispositivo!";
   });
 
   window.addEventListener("appinstalled", () => {
     deferredInstallPrompt = null;
-    if (installBtn) {
-      installBtn.classList.add("installed");
-      installBtn.textContent = "✓ App Instalado!";
-    }
+    if (installBtn) installBtn.classList.add("installed");
+    if (installBtnLabel) installBtnLabel.textContent = "✓ App Instalado!";
     if (installTopBtn) installTopBtn.style.display = "none";
     if (installHint) installHint.textContent = "O jogo já está na sua tela inicial.";
   });

@@ -1,4 +1,4 @@
-const CACHE_NAME = "memory-eater-fecit-v14";
+const CACHE_NAME = "memory-eater-fecit-v15";
 
 const CORE_ASSETS = [
   "./",
@@ -17,6 +17,10 @@ const CORE_ASSETS = [
   "./assets/sprites/ui/rubbish-bin.png",
   "./assets/sprites/ui/snare-spell.png",
   "./assets/sprites/ui/help-board.png",
+  "./assets/sprites/ui/icon-home.png",
+  "./assets/sprites/ui/icon-sound.png",
+  "./assets/sprites/ui/icon-sword.png",
+  "./assets/sprites/ui/icon-install.png",
   "./assets/sprites/verbs/verb-run.png",
   "./assets/sprites/verbs/verb-sing.png",
   "./assets/sprites/verbs/verb-laugh.png",
