@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Placa QR Code — The Memory Eater | V FECIT 2026</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #E5E6E8;
+      color: #10203E;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .poster {
+      width: 186mm;
+      min-height: 270mm;
+      background: #FFFFFF;
+      border: 4px solid #1B3870;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 30px rgba(16, 32, 62, 0.15);
+    }
+
+    .header {
+      background: linear-gradient(90deg, #1B3870 0%, #2E3192 100%);
+      border-bottom: 6px solid #FFB726;
+      color: #FFFFFF;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .badge {
+      background: linear-gradient(135deg, #FFB726, #FFCB00);
+      color: #10203E;
+      font-weight: 900;
+      font-size: 15px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .school {
+      font-size: 14px;
+      font-weight: 700;
+      opacity: 0.95;
+      text-align: right;
+    }
+
+    .main {
+      padding: 20px 28px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .subtag {
+      background: #FFF3CD;
+      border: 1.5px solid #FFB726;
+      color: #854d0e;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 5px 16px;
+      border-radius: 999px;
+    }
+
+    h1 {
+      font-size: 40px;
+      line-height: 1.1;
+      color: #2E3192;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      font-size: 18px;
+      color: #334155;
+      max-width: 50ch;
+    }
+
+    .arena-strip {
+      width: 100%;
+      background: linear-gradient(180deg, rgba(16, 32, 62, 0.15), rgba(16, 32, 62, 0.35)),
+                  url("../assets/sprites/Arena.png") center center / cover no-repeat;
+      border: 3px solid #FFB726;
+      border-radius: 16px;
+      padding: 14px 28px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      min-height: 155px;
+    }
+
+    .arena-strip img {
+      width: 120px;
+      height: 114px;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+
+    .vs-pill {
+      background: rgba(16, 32, 62, 0.85);
+      border: 2px solid #FFCB00;
+      color: #FFCB00;
+      font-weight: 900;
+      font-size: 16px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 36px;
+    }
+
+    .qr-card {
+      background: #F4F6FA;
+      border: 3px dashed #2E3192;
+      border-radius: 20px;
+      padding: 18px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qr-cta {
+      font-size: 22px;
+      font-weight: 900;
+      color: #1B3870;
+    }
+
+    .qr-img {
+      width: 245px;
+      height: 245px;
+      background: #FFFFFF;
+      padding: 10px;
+      border-radius: 14px;
+      border: 2px solid #C7D1E0;
+    }
+
+    .qr-url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #2E3192;
+      background: #FFFFFF;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid #C7D1E0;
+    }
+
+    .qr-notes {
+      font-size: 14px;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .footer {
+      background: #1B3870;
+      color: #E5E6E8;
+      padding: 12px 24px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer strong {
+      color: #FFCB00;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+        padding: 0;
+      }
+      .poster {
+        width: 100%;
+        min-height: 271mm;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <header class="header">
+      <div class="badge">V FECIT 2026</div>
+      <div class="school">Escola Municipal Santos Dumont<br>Língua Inglesa • Gamificação</div>
+    </header>
+
+    <main class="main">
+      <div class="subtag">🎮 JOGO EDUCATIVO • PRESENT SIMPLE • 2–4 MIN</div>
+      <h1>The Memory Eater</h1>
+      <p class="lead">
+        Um monstro devorador de memórias invadiu a escola! Responda aos desafios em inglês e ajude os guardiões a derrotá-lo.
+      </p>
+
+      <div class="arena-strip">
+        <img src="../assets/sprites/hero/hero-idle.png" alt="Heróis Guardiões">
+        <div class="vs-pill">⚔️ QUEST</div>
+        <img src="../assets/sprites/boss/memory-eater-idle.png" alt="The Memory Eater">
+      </div>
+
+      <div class="qr-card">
+        <div class="qr-cta">📱 Aponte a câmera do celular e jogue!</div>
+        <img class="qr-img" src="qr-memory-eater.png" alt="QR Code para https://leyokai.github.io/memory_eater/">
+        <div class="qr-url">https://leyokai.github.io/memory_eater/</div>
+        <div class="qr-notes">✅ Sem cadastro &nbsp;•&nbsp; ✅ Roda no navegador &nbsp;•&nbsp; ✅ Instalável como App (PWA)</div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>Projeto: <strong>Metodologias Ativas &amp; Gamificação</strong></span>
+      <span>Jogue individualmente no seu celular!</span>
+    </footer>
+  </div>
+</body>
+</html>
