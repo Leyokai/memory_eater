@@ -1396,3 +1396,64 @@ code {
   opacity: 0.4;
   filter: grayscale(1);
 }
+
+/* Fase Preparatória & Badge de Dificuldade */
+.step-right-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.diff-badge {
+  background: #FFF3CD;
+  color: #854d0e;
+  border: 1px solid var(--fecit-gold);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.training-arena {
+  min-height: 138px;
+  padding: 12px;
+}
+
+.training-hero-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.training-coach-box {
+  flex: 1;
+  background: rgba(16, 32, 62, 0.88);
+  border: 1px solid rgba(255, 183, 38, 0.55);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: #FFFFFF;
+  text-align: left;
+}
+
+.training-coach-box strong {
+  display: block;
+  color: var(--fecit-yellow);
+  font-size: 0.88rem;
+  margin-bottom: 3px;
+}
+
+.training-coach-box span {
+  display: block;
+  font-size: 0.78rem;
+  color: #E5E6E8;
+  line-height: 1.35;
+}
+
+/* Evitar quebra de linha nos badges do cabeçalho em telas estreitas */
+.brand-badge,
+.brand-title,
+.quest-badge,
+.score-badge {
+  white-space: nowrap;
+}

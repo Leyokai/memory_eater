@@ -5,6 +5,8 @@
 (function () {
   const MAX_HP = 1000;
 
+  const TRAINING_DONE_KEY = "memory_eater_training_done_v1";
+
   const state = {
     hp: MAX_HP,
     xp: 0,
@@ -14,6 +16,9 @@
     questIndex: 1, // 1, 2, 3, 4 (extras)
     stepIndex: 0,
     tutStep: 0,
+    trainingDeck: [],
+    trainingStep: 0,
+    trainingSpeakText: "",
     totalAttempts: 0,
     correctActions: 0,
     deck: null,
@@ -25,6 +30,7 @@
   const screens = {
     start: document.getElementById("screen-start"),
     tutorial: document.getElementById("screen-tutorial"),
+    training: document.getElementById("screen-training"),
     game: document.getElementById("screen-game"),
     result: document.getElementById("screen-result")
   };
@@ -41,6 +47,7 @@
     comboBadge: document.getElementById("hud-combo"),
     scoreBadge: document.getElementById("hud-score"),
     stepTitle: document.getElementById("hud-step-title"),
+    diffBadge: document.getElementById("hud-diff-badge"),
     stepCounter: document.getElementById("hud-step-counter"),
     monsterSpeech: document.getElementById("monster-speech"),
     damageFloat: document.getElementById("damage-float"),
@@ -52,7 +59,19 @@
     btnFeedbackSpeak: document.getElementById("btn-feedback-speak"),
     btnNext: document.getElementById("btn-next"),
     btnTutorial: document.getElementById("btn-tutorial"),
+    btnTrainingStart: document.getElementById("btn-training-start"),
     btnStart: document.getElementById("btn-start"),
+    trainingHeroSlot: document.getElementById("training-hero-slot"),
+    trainReadiness: document.getElementById("train-readiness"),
+    trainStepTitle: document.getElementById("train-step-title"),
+    trainDiffBadge: document.getElementById("train-diff-badge"),
+    trainingContent: document.getElementById("training-content"),
+    trainingFeedback: document.getElementById("training-feedback"),
+    trainFeedbackIcon: document.getElementById("train-feedback-icon"),
+    trainFeedbackTitle: document.getElementById("train-feedback-title"),
+    trainFeedbackText: document.getElementById("train-feedback-text"),
+    btnTrainFeedbackSpeak: document.getElementById("btn-train-feedback-speak"),
+    btnTrainNext: document.getElementById("btn-train-next"),
     btnReplay: document.getElementById("btn-replay"),
     btnReplayTut: document.getElementById("btn-replay-tut"),
     btnResultHome: document.getElementById("btn-result-home"),
@@ -260,7 +279,7 @@
     els.btnTutPrev.style.visibility = state.tutStep === 0 ? "hidden" : "visible";
     els.btnTutNext.textContent =
       state.tutStep === tutorialSteps.length - 1
-        ? "⚔️ Enfrentar o Memory Eater!"
+        ? "🛡️ Treinar antes do Boss!"
         : "Próximo ➜";
 
     els.tutContent.querySelectorAll("[data-say]").forEach((btn) => {
@@ -383,6 +402,132 @@
     els.feedbackBox.classList.add("hidden");
   }
 
+  function updateDiffBadge(badgeEl, item) {
+    if (!badgeEl || !item) return;
+    const info = MemoryQuestions.getDifficultyInfo(item.difficulty || 2);
+    badgeEl.textContent = `${info.stars} Nível ${info.level} • ${info.label}`;
+  }
+
+  // ---------------------------------------------------------------------------
+  // FASE PREPARATÓRIA: CAMPO DE TREINAMENTO (Pré-Boss)
+  // ---------------------------------------------------------------------------
+  function startTraining() {
+    state.trainingDeck = MemoryQuestions.buildTrainingDeck();
+    state.trainingStep = 0;
+    showScreen("training");
+    renderTrainingStep();
+  }
+
+  function showTrainingFeedback(kind, title, text, speakText) {
+    els.trainingFeedback.className = `feedback-box ${kind}`;
+    els.trainFeedbackIcon.textContent =
+      kind === "is-correct" ? "✅" : kind === "is-partial" ? "🛡️" : "💡";
+    els.trainFeedbackTitle.textContent = title;
+    els.trainFeedbackText.textContent = text;
+    state.trainingSpeakText = speakText || "";
+    els.btnTrainFeedbackSpeak.classList.toggle("hidden", !state.trainingSpeakText);
+    els.trainingFeedback.classList.remove("hidden");
+  }
+
+  function renderTrainingStep() {
+    els.trainingFeedback.classList.add("hidden");
+    els.btnTrainNext.classList.remove("hidden");
+
+    const list = state.trainingDeck;
+    const item = list[state.trainingStep];
+    els.trainReadiness.textContent = `Prontidão: ${state.trainingStep} / ${list.length}`;
+    els.trainStepTitle.textContent = `🛡️ Desafio ${state.trainingStep + 1} de ${list.length}`;
+    updateDiffBadge(els.trainDiffBadge, item);
+
+    if (els.trainingHeroSlot) {
+      els.trainingHeroSlot.innerHTML = MemorySprites.renderHeroParty("idle");
+    }
+
+    const isLast = state.trainingStep + 1 >= list.length;
+    els.btnTrainNext.textContent = isLast
+      ? "⚔️ Treino Concluído! Enfrentar o Memory Eater!"
+      : "Próximo Desafio ➜";
+
+    const ctx = {
+      container: els.trainingContent,
+      isTraining: true,
+      onHit: (title, text, speakText) => {
+        if (els.trainingHeroSlot) {
+          els.trainingHeroSlot.innerHTML = MemorySprites.renderHeroParty("attack");
+        }
+        MemoryAudio.playHit();
+        vibrateDevice(30);
+        els.trainReadiness.textContent = `Prontidão: ${state.trainingStep + 1} / ${list.length}`;
+        showTrainingFeedback("is-correct", title, text, speakText);
+      },
+      onPartial: (title, text, speakText) => {
+        MemoryAudio.playError();
+        showTrainingFeedback("is-partial", title, text, speakText);
+      },
+      onMiss: (title, text, speakText) => {
+        if (els.trainingHeroSlot) {
+          els.trainingHeroSlot.innerHTML = MemorySprites.renderHeroParty("hit");
+        }
+        MemoryAudio.playError();
+        els.trainReadiness.textContent = `Prontidão: ${state.trainingStep + 1} / ${list.length}`;
+        showTrainingFeedback("is-wrong", "Sem problemas! Veja a dica:", text, speakText);
+      },
+      onToggleNext: (visible) => {
+        els.btnTrainNext.classList.toggle("hidden", !visible);
+      }
+    };
+
+    if (item.type === "q1") {
+      renderQuest1(item, ctx);
+    } else if (item.type === "q2") {
+      renderQuest2(item, ctx);
+    } else {
+      renderQuest3(item, ctx);
+    }
+  }
+
+  function advanceTraining() {
+    if (state.trainingStep + 1 < state.trainingDeck.length) {
+      state.trainingStep += 1;
+      renderTrainingStep();
+    } else {
+      try {
+        localStorage.setItem(TRAINING_DONE_KEY, "true");
+      } catch (_) {}
+      startNewGame();
+    }
+  }
+
+  function getBossCtx() {
+    return {
+      container: els.questContent,
+      isTraining: false,
+      onHit: (title, text, speakText, dmg) => {
+        applyDamage(dmg || 100);
+        if (state.questIndex === 1) {
+          state.snared = true;
+          setMonsterState("snared", '"Hey! I am snared!"');
+        }
+        showFeedback("is-correct", title, text, speakText);
+      },
+      onHalfHit: (dmg) => {
+        applyDamage(dmg || 50);
+      },
+      onPartial: (title, text, speakText) => {
+        registerMiss();
+        showFeedback("is-partial", title, text, speakText);
+      },
+      onMiss: (title, text, speakText, monsterLine) => {
+        registerMiss();
+        setMonsterState("attacking", monsterLine || '"Haha! Missed!"');
+        showFeedback("is-wrong", title, text, speakText);
+      },
+      onToggleNext: (visible) => {
+        els.btnNext.classList.toggle("hidden", !visible);
+      }
+    };
+  }
+
   function startNewGame() {
     state.hp = MAX_HP;
     state.xp = 0;
@@ -406,6 +551,7 @@
     updateHud();
     setHeroState("idle");
     state.questionsPlayed += 1;
+    const bossCtx = getBossCtx();
 
     if (state.questIndex === 1) {
       const list = state.deck.q1;
@@ -413,42 +559,46 @@
       els.questLabel.textContent = "QUEST 1 / 3";
       els.stepTitle.textContent = "🎰 The Snare Spell";
       els.stepCounter.textContent = `${state.stepIndex + 1} de ${list.length}`;
+      updateDiffBadge(els.diffBadge, item);
       if (state.snared) {
         setMonsterState("snared", '"Hey! Let me go!"');
       } else {
         setMonsterState("idle", '"Catch me if you can!"');
       }
-      renderQuest1(item);
+      renderQuest1(item, bossCtx);
     } else if (state.questIndex === 2) {
       const list = state.deck.q2;
       const item = list[state.stepIndex];
       els.questLabel.textContent = "QUEST 2 / 3";
       els.stepTitle.textContent = "🧰 Baú vs. Lixeira";
       els.stepCounter.textContent = `${state.stepIndex + 1} de ${list.length}`;
+      updateDiffBadge(els.diffBadge, item);
       setMonsterState("attacking", '"Catch my sentence!"');
-      renderQuest2(item);
+      renderQuest2(item, bossCtx);
     } else if (state.questIndex === 3) {
       const list = state.deck.q3;
       const item = list[state.stepIndex];
       els.questLabel.textContent = "QUEST 3 / 3";
       els.stepTitle.textContent = "🧠 Help Board Strike";
       els.stepCounter.textContent = `${state.stepIndex + 1} de ${list.length}`;
+      updateDiffBadge(els.diffBadge, item);
       setMonsterState("idle", '"You forgot the Help Board!"');
-      renderQuest3(item);
+      renderQuest3(item, bossCtx);
     } else if (state.questIndex === 4) {
       const list = state.deck.extras;
       const item = list[state.stepIndex];
       els.questLabel.textContent = "⚡ GOLPE EXTRA";
       els.stepTitle.textContent = "🔥 Última Chance!";
       els.stepCounter.textContent = `Extra ${state.stepIndex + 1} de ${list.length}`;
+      updateDiffBadge(els.diffBadge, item);
       setMonsterState("attacking", `"${state.hp} HP left! Try to stop me!"`);
 
       if (item.type === "q1") {
-        renderQuest1(item);
+        renderQuest1(item, bossCtx);
       } else if (item.type === "q2") {
-        renderQuest2(item);
+        renderQuest2(item, bossCtx);
       } else {
-        renderQuest3(item);
+        renderQuest3(item, bossCtx);
       }
 
       if (state.stepIndex === 0) {
@@ -463,15 +613,16 @@
   // ---------------------------------------------------------------------------
   // QUEST 1: The Snare Spell + Spin the Spinners! (Slide 11)
   // ---------------------------------------------------------------------------
-  function renderQuest1(item) {
-    els.questContent.innerHTML = `
+  function renderQuest1(item, ctx) {
+    const c = ctx.container;
+    c.innerHTML = `
       <div class="spinner-bar" aria-label="Roleta Pronome e Tema">
-        <div class="spinner-slot spinning" id="spin-pronoun">
+        <div class="spinner-slot spinning" data-spin="pronoun">
           <small>Pronome</small>
           <strong>...</strong>
         </div>
         <span class="spinner-plus">+</span>
-        <div class="spinner-slot spinning" id="spin-topic">
+        <div class="spinner-slot spinning" data-spin="topic">
           <small>Tema</small>
           <strong>...</strong>
         </div>
@@ -479,9 +630,9 @@
       <p class="prompt-title">${item.prompt}</p>
       <div class="sentence-box">
         <span class="sentence-text">${item.sentence}</span>
-        <button class="speak-btn" type="button" id="btn-speak-q" aria-label="Ouvir frase em inglês">🔊</button>
+        <button class="speak-btn" type="button" data-action="speak" aria-label="Ouvir frase em inglês">🔊</button>
       </div>
-      <div class="options-grid" id="q1-options">
+      <div class="options-grid">
         ${item.options
           .map(
             (opt, idx) =>
@@ -491,8 +642,8 @@
       </div>
     `;
 
-    const spinPronoun = document.getElementById("spin-pronoun");
-    const spinTopic = document.getElementById("spin-topic");
+    const spinPronoun = c.querySelector('[data-spin="pronoun"]');
+    const spinTopic = c.querySelector('[data-spin="topic"]');
     setTimeout(() => {
       if (!spinPronoun || !spinTopic) return;
       spinPronoun.classList.remove("spinning");
@@ -501,11 +652,11 @@
       spinTopic.querySelector("strong").textContent = item.spinnerTopic;
     }, 380);
 
-    document.getElementById("btn-speak-q").addEventListener("click", () => {
+    c.querySelector('[data-action="speak"]').addEventListener("click", () => {
       MemoryAudio.speakEnglish(item.speak);
     });
 
-    const buttons = els.questContent.querySelectorAll(".option-btn");
+    const buttons = c.querySelectorAll(".option-btn");
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const idx = Number(btn.dataset.idx);
@@ -515,20 +666,23 @@
           if (item.options[bIdx].correct) b.classList.add("correct");
         });
 
-        state.totalAttempts += 1;
+        if (!ctx.isTraining) state.totalAttempts += 1;
         if (chosen.correct) {
-          state.correctActions += 1;
-          applyDamage(100);
-          if (state.questIndex === 1) {
-            state.snared = true;
-            setMonsterState("snared", '"Hey! I am snared!"');
-          }
-          showFeedback("is-correct", "Feitiço acertado! (-100 HP)", item.explanation, item.speak);
+          if (!ctx.isTraining) state.correctActions += 1;
+          ctx.onHit(
+            ctx.isTraining ? "Excelente!" : "Feitiço acertado! (-100 HP)",
+            item.explanation,
+            item.speak,
+            100
+          );
         } else {
           btn.classList.add("wrong");
-          registerMiss();
-          setMonsterState("attacking", '"Haha! Missed!"');
-          showFeedback("is-wrong", "Quase lá! (0 HP)", item.explanation, item.speak);
+          ctx.onMiss(
+            "Quase lá! (0 HP)",
+            item.explanation,
+            item.speak,
+            '"Haha! Missed!"'
+          );
         }
       });
     });
@@ -537,14 +691,19 @@
   // ---------------------------------------------------------------------------
   // QUEST 2: Baú do Tesouro vs. Lixeira (Slides 10 e 15)
   // ---------------------------------------------------------------------------
-  function renderQuest2(item) {
-    els.questContent.innerHTML = `
-      <p class="prompt-title">O monstro lançou esta frase! Onde ela vai?</p>
+  function renderQuest2(item, ctx) {
+    const c = ctx.container;
+    const promptHeader = ctx.isTraining
+      ? "🛡️ Treino: Esta frase está certa ou tem erro?"
+      : "O monstro lançou esta frase! Onde ela vai?";
+
+    c.innerHTML = `
+      <p class="prompt-title">${promptHeader}</p>
       <div class="sentence-box">
         <span class="sentence-text">${item.sentence}</span>
-        <button class="speak-btn" type="button" id="btn-speak-q" aria-label="Ouvir frase em inglês">🔊</button>
+        <button class="speak-btn" type="button" data-action="speak" aria-label="Ouvir frase em inglês">🔊</button>
       </div>
-      <div class="options-grid two-col" id="q2-judge">
+      <div class="options-grid two-col" data-q2="judge">
         <button class="option-btn shield-btn chest-btn" type="button" data-judge="true">
           <img class="q2-sprite-icon" src="assets/sprites/ui/chest-treasure.png" alt="">
           <span>Baú (Certa)</span>
@@ -554,45 +713,56 @@
           <span>Lixeira (Erro)</span>
         </button>
       </div>
-      <div id="q2-correction-slot"></div>
+      <div data-q2="correction"></div>
     `;
 
-    document.getElementById("btn-speak-q").addEventListener("click", () => {
+    c.querySelector('[data-action="speak"]').addEventListener("click", () => {
       MemoryAudio.speakEnglish(item.speak);
     });
 
-    const judgeBtns = els.questContent.querySelectorAll("#q2-judge .option-btn");
+    const judgeBtns = c.querySelectorAll('[data-q2="judge"] .option-btn');
     judgeBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         const userSaidCorrect = btn.dataset.judge === "true";
         judgeBtns.forEach((b) => (b.disabled = true));
-        state.totalAttempts += 1;
+        if (!ctx.isTraining) state.totalAttempts += 1;
 
         if (userSaidCorrect === item.isCorrect) {
           btn.classList.add("correct");
-          state.correctActions += 1;
+          if (!ctx.isTraining) state.correctActions += 1;
 
           if (item.isCorrect) {
-            applyDamage(100);
-            showFeedback("is-correct", "Guardada no Baú! (-100 HP)", item.explanation, item.speak);
+            ctx.onHit(
+              ctx.isTraining ? "Guardada no Baú!" : "Guardada no Baú! (-100 HP)",
+              item.explanation,
+              item.speak,
+              100
+            );
           } else {
-            applyDamage(50);
-            renderQuest2Correction(item);
+            if (ctx.onHalfHit) ctx.onHalfHit(50);
+            renderQuest2Correction(item, ctx);
           }
         } else {
           btn.classList.add("wrong");
-          registerMiss();
-          setMonsterState("attacking", '"Gotcha!"');
-          showFeedback("is-wrong", "O ataque passou! (0 HP)", item.explanation);
+          ctx.onMiss(
+            "O ataque passou! (0 HP)",
+            item.explanation,
+            item.speak,
+            '"Gotcha!"'
+          );
         }
       });
     });
   }
 
-  function renderQuest2Correction(item) {
-    const slot = document.getElementById("q2-correction-slot");
+  function renderQuest2Correction(item, ctx) {
+    const slot = ctx.container.querySelector('[data-q2="correction"]');
+    const stepBadge = ctx.isTraining
+      ? "🛡️ Erro encontrado! Agora escolha a correção:"
+      : "🛡️ -50 HP garantidos! Corrija para causar mais -50 HP:";
+
     slot.innerHTML = `
-      <span class="q2-step-badge">🛡️ -50 HP garantidos! Corrija para causar mais -50 HP:</span>
+      <span class="q2-step-badge">${stepBadge}</span>
       <p class="prompt-title" style="margin-top:4px;">✏️ ${item.correctionPrompt}</p>
       <div class="options-grid" style="margin-top:8px;">
         ${item.correctionOptions
@@ -614,18 +784,22 @@
           if (item.correctionOptions[bIdx].correct) b.classList.add("correct");
         });
 
-        state.totalAttempts += 1;
+        if (!ctx.isTraining) state.totalAttempts += 1;
         const correctSpeak = item.correctionOptions.find((o) => o.correct)?.text || "";
         if (chosen.correct) {
-          state.correctActions += 1;
-          applyDamage(50);
-          showFeedback("is-correct", "Contra-ataque completo! (-100 HP no total)", item.explanation, correctSpeak);
+          if (!ctx.isTraining) state.correctActions += 1;
+          ctx.onHit(
+            ctx.isTraining ? "Correção perfeita!" : "Contra-ataque completo! (-100 HP no total)",
+            item.explanation,
+            correctSpeak,
+            50
+          );
         } else {
           btn.classList.add("wrong");
-          registerMiss();
-          showFeedback(
-            "is-partial",
-            "Você achou o erro (-50 HP), mas a correção era outra:",
+          ctx.onPartial(
+            ctx.isTraining
+              ? "Você achou o erro, mas a correção era outra:"
+              : "Você achou o erro (-50 HP), mas a correção era outra:",
             item.explanation,
             correctSpeak
           );
@@ -637,28 +811,29 @@
   // ---------------------------------------------------------------------------
   // QUEST 3: The Help Board Strike (Montar frase tocando nos blocos)
   // ---------------------------------------------------------------------------
-  function renderQuest3(item) {
+  function renderQuest3(item, ctx) {
+    const c = ctx.container;
     state.builderSelected = [];
 
-    els.questContent.innerHTML = `
+    c.innerHTML = `
       <p class="prompt-title">${item.prompt}</p>
       <div class="sentence-box">
         <span class="sentence-text">💬 "${item.hintPt}"</span>
       </div>
-      <div id="builder-answer" class="builder-answer-zone">
+      <div data-builder="answer" class="builder-answer-zone">
         <span class="builder-placeholder">Toque nas palavras abaixo na ordem certa...</span>
       </div>
-      <div id="builder-bank" class="builder-bank"></div>
+      <div data-builder="bank" class="builder-bank"></div>
       <div class="builder-actions">
-        <button id="btn-builder-clear" class="btn-secondary" type="button">Limpar</button>
-        <button id="btn-builder-check" class="btn-primary" type="button">⚡ Lançar Golpe!</button>
+        <button data-builder="clear" class="btn-secondary" type="button">Limpar</button>
+        <button data-builder="check" class="btn-primary" type="button">⚡ ${ctx.isTraining ? "Conferir Frase!" : "Lançar Golpe!"}</button>
       </div>
     `;
 
-    const answerZone = document.getElementById("builder-answer");
-    const bankZone = document.getElementById("builder-bank");
-    const clearBtn = document.getElementById("btn-builder-clear");
-    const checkBtn = document.getElementById("btn-builder-check");
+    const answerZone = c.querySelector('[data-builder="answer"]');
+    const bankZone = c.querySelector('[data-builder="bank"]');
+    const clearBtn = c.querySelector('[data-builder="clear"]');
+    const checkBtn = c.querySelector('[data-builder="check"]');
 
     function redrawBuilder(locked) {
       if (state.builderSelected.length === 0) {
@@ -711,16 +886,15 @@
 
     checkBtn.addEventListener("click", () => {
       if (state.builderSelected.length < item.targetTokens.length) {
-        showFeedback(
-          "is-partial",
+        ctx.onPartial(
           "Faltam palavras!",
           "Use todas as palavras disponíveis para montar a frase completa."
         );
-        els.btnNext.classList.add("hidden");
+        ctx.onToggleNext(false);
         return;
       }
 
-      els.btnNext.classList.remove("hidden");
+      ctx.onToggleNext(true);
       clearBtn.disabled = true;
       checkBtn.disabled = true;
       redrawBuilder(true);
@@ -730,20 +904,22 @@
         .join(" ");
       const targetSentence = item.targetTokens.join(" ");
 
-      state.totalAttempts += 1;
+      if (!ctx.isTraining) state.totalAttempts += 1;
       if (userSentence === targetSentence) {
-        state.correctActions += 1;
-        applyDamage(100);
+        if (!ctx.isTraining) state.correctActions += 1;
         MemoryAudio.speakEnglish(item.speak);
-        showFeedback("is-correct", "Golpe certeiro! (-100 HP)", item.explanation, item.speak);
+        ctx.onHit(
+          ctx.isTraining ? "Frase perfeita!" : "Golpe certeiro! (-100 HP)",
+          item.explanation,
+          item.speak,
+          100
+        );
       } else {
-        registerMiss();
-        setMonsterState("attacking", '"Wrong order!"');
-        showFeedback(
-          "is-wrong",
+        ctx.onMiss(
           `Ordem esperada: "${targetSentence}"`,
           item.explanation,
-          item.speak
+          item.speak,
+          '"Wrong order!"'
         );
       }
     });
@@ -828,6 +1004,7 @@
 
   // Eventos globais
   els.btnTutorial.addEventListener("click", startTutorial);
+  if (els.btnTrainingStart) els.btnTrainingStart.addEventListener("click", startTraining);
   els.btnSkipTut.addEventListener("click", startNewGame);
   els.btnTutPrev.addEventListener("click", () => {
     if (state.tutStep > 0) {
@@ -840,9 +1017,15 @@
       state.tutStep += 1;
       renderTutorialStep();
     } else {
-      startNewGame();
+      startTraining();
     }
   });
+  if (els.btnTrainNext) els.btnTrainNext.addEventListener("click", advanceTraining);
+  if (els.btnTrainFeedbackSpeak) {
+    els.btnTrainFeedbackSpeak.addEventListener("click", () => {
+      if (state.trainingSpeakText) MemoryAudio.speakEnglish(state.trainingSpeakText);
+    });
+  }
 
   els.btnStart.addEventListener("click", startNewGame);
   els.btnReplay.addEventListener("click", startNewGame);

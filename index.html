@@ -80,8 +80,11 @@
         <button id="btn-tutorial" class="btn-primary btn-xl" type="button">
           <img class="ui-icon-sm" src="assets/sprites/ui/tutorial-book.png" alt=""> Começar pelo Tutorial
         </button>
+        <button id="btn-training-start" class="btn-secondary btn-full" type="button">
+          🛡️ Campo de Treinamento (Pré-Boss)
+        </button>
         <button id="btn-start" class="btn-secondary btn-full" type="button">
-          <img class="ui-icon-sm" src="assets/sprites/ui/icon-sword.png" alt=""> Pular Tutorial e Ir Direto para a Batalha
+          <img class="ui-icon-sm" src="assets/sprites/ui/icon-sword.png" alt=""> Pular para o Boss (Memory Eater)
         </button>
         <div class="install-box" id="install-box">
           <button id="btn-install-app" class="install-app-btn" type="button">
@@ -113,6 +116,46 @@
         <div class="tutorial-nav">
           <button id="btn-tut-prev" class="btn-secondary" type="button">⬅️ Voltar</button>
           <button id="btn-tut-next" class="btn-primary" type="button">Próximo ➜</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- TELA 1.7: FASE PREPARATÓRIA (CAMPO DE TREINAMENTO) -->
+    <main id="screen-training" class="screen">
+      <section class="boss-panel training-panel">
+        <div class="boss-header">
+          <div class="quest-badge">🛡️ CAMPO DE TREINAMENTO</div>
+          <div class="score-badge" id="train-readiness">Prontidão: 0 / 3</div>
+        </div>
+        <div class="arena-visual ff-arena training-arena">
+          <div class="training-hero-row">
+            <div id="training-hero-slot" class="hero-stage" aria-label="Heróis em Treinamento"></div>
+            <div class="training-coach-box">
+              <strong>Aquecimento Pré-Boss</strong>
+              <span>Pratique 3 desafios progressivos sem perder pontos antes de enfrentar o Memory Eater!</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="quest-panel">
+        <div class="quest-step-bar">
+          <span id="train-step-title">🛡️ Treino Progressivo</span>
+          <span id="train-diff-badge" class="diff-badge">⭐ Nível 1 • Fácil</span>
+        </div>
+
+        <div id="training-content" class="quest-content"></div>
+
+        <div id="training-feedback" class="feedback-box hidden" aria-live="assertive">
+          <div class="feedback-header">
+            <span id="train-feedback-icon">✅</span>
+            <strong id="train-feedback-title">Muito bem!</strong>
+            <button id="btn-train-feedback-speak" class="speak-btn feedback-speak-btn hidden" type="button" aria-label="Ouvir frase correta">🔊</button>
+          </div>
+          <p id="train-feedback-text"></p>
+          <button id="btn-train-next" class="btn-primary btn-full" type="button">
+            Continuar Treino ➜
+          </button>
         </div>
       </section>
     </main>
@@ -156,7 +199,10 @@
       <section class="quest-panel">
         <div class="quest-step-bar">
           <span id="hud-step-title">Snare Spell</span>
-          <span id="hud-step-counter">1 de 3</span>
+          <div class="step-right-meta">
+            <span id="hud-diff-badge" class="diff-badge">⭐ Nível 1</span>
+            <span id="hud-step-counter">1 de 3</span>
+          </div>
         </div>
 
         <div id="quest-content" class="quest-content">
@@ -287,6 +333,7 @@
 
   <script src="js/sprites.js"></script>
   <script src="js/audio.js"></script>
+  <script src="js/questions_acervo.js"></script>
   <script src="js/questions.js"></script>
   <script src="js/game.js"></script>
 </body>

@@ -400,11 +400,50 @@ window.MemoryQuestions = (function () {
     }
   }
 
+  // Metadados padronizados de dificuldade (1=Fácil, 2=Intermediário, 3=Difícil, 4=Desafio)
+  // aplicados sem alterar os objetos originais das 30 questões base.
+  const ORIGINAL_DIFFICULTY = {
+    q1_01: 2, q1_02: 2, q1_03: 2, q1_04: 1, q1_05: 2,
+    q1_06: 2, q1_07: 2, q1_08: 2, q1_09: 2, q1_10: 1,
+    q2_01: 2, q2_02: 2, q2_03: 2, q2_04: 2, q2_05: 2, q2_06: 2,
+    q2_07: 3, q2_08: 3, q2_09: 2, q2_10: 3, q2_11: 3, q2_12: 2,
+    q3_01: 4, q3_02: 3, q3_03: 3, q3_04: 4, q3_05: 4, q3_06: 4, q3_07: 3, q3_08: 3
+  };
+
+  const DIFFICULTY_META = {
+    1: { label: "Fácil", stars: "⭐" },
+    2: { label: "Intermediário", stars: "⭐⭐" },
+    3: { label: "Difícil", stars: "⭐⭐⭐" },
+    4: { label: "Desafio", stars: "🔥" }
+  };
+
+  function getDifficultyInfo(level) {
+    const lvl = DIFFICULTY_META[level] ? level : 2;
+    return { level: lvl, ...DIFFICULTY_META[lvl] };
+  }
+
+  function withDefaults(pool) {
+    return pool.map((q) => ({
+      source: "Original",
+      difficulty: ORIGINAL_DIFFICULTY[q.id] || 2,
+      ...q
+    }));
+  }
+
+  function getMergedPools() {
+    const acervo = window.MemoryQuestionsAcervo || {};
+    return {
+      q1: [...withDefaults(quest1Pool), ...withDefaults(acervo.q1Acervo || [])],
+      q2: [...withDefaults(quest2Pool), ...withDefaults(acervo.q2Acervo || [])],
+      q3: [...withDefaults(quest3Pool), ...withDefaults(acervo.q3Acervo || [])],
+      training: withDefaults(acervo.trainingPool || [])
+    };
+  }
+
   function pickUnseen(pool, count, seenSet, excludeIds) {
     const blocked = excludeIds || new Set();
     let available = pool.filter((q) => !seenSet.has(q.id) && !blocked.has(q.id));
 
-    // Se acabarem as inéditas desse grupo, limpa apenas os IDs desse grupo para recomeçar o ciclo
     if (available.length < count) {
       pool.forEach((q) => seenSet.delete(q.id));
       available = pool.filter((q) => !blocked.has(q.id));
@@ -413,6 +452,35 @@ window.MemoryQuestions = (function () {
     const picked = shuffle(available).slice(0, count);
     picked.forEach((q) => seenSet.add(q.id));
     return picked;
+  }
+
+  function pickByLevels(pool, levelTargets, seenSet, excludeIds) {
+    const blocked = new Set(excludeIds || []);
+    const picked = [];
+
+    levelTargets.forEach((allowedLevels) => {
+      const candidates = pool.filter(
+        (q) => !blocked.has(q.id) && !seenSet.has(q.id) && allowedLevels.includes(q.difficulty)
+      );
+      let choice = candidates.length > 0 ? shuffle(candidates)[0] : null;
+      if (!choice) {
+        const fallback = pool.filter(
+          (q) => !blocked.has(q.id) && allowedLevels.includes(q.difficulty)
+        );
+        choice = fallback.length > 0 ? shuffle(fallback)[0] : null;
+      }
+      if (!choice) {
+        const anyLeft = pool.filter((q) => !blocked.has(q.id));
+        choice = anyLeft.length > 0 ? shuffle(anyLeft)[0] : null;
+      }
+      if (choice) {
+        picked.push(choice);
+        blocked.add(choice.id);
+        seenSet.add(choice.id);
+      }
+    });
+
+    return picked.sort((a, b) => a.difficulty - b.difficulty);
   }
 
   function prepareItem(item) {
@@ -430,26 +498,56 @@ window.MemoryQuestions = (function () {
 
   function buildSessionDeck() {
     const seenSet = loadSeenIds();
+    const pools = getMergedPools();
 
-    const q1 = pickUnseen(quest1Pool, 3, seenSet).map(prepareItem);
-    const q2 = pickUnseen(quest2Pool, 4, seenSet).map(prepareItem);
-    const q3 = pickUnseen(quest3Pool, 3, seenSet).map(prepareItem);
+    // Quest 1 (3 rodadas): progressão Nível 1 -> Nível 2
+    const q1 = pickByLevels(pools.q1, [[1], [1, 2], [2, 3]], seenSet).map(prepareItem);
 
-    // 5 questões extras (2 de Q1 + 2 de Q2 + 1 de Q3) sem repetir as da partida atual
+    // Quest 2 (4 rodadas): equilíbrio 2 Certas + 2 Erradas, Nível 2 -> Nível 3
+    const q2True = pickByLevels(
+      pools.q2.filter((q) => q.isCorrect),
+      [[2], [3]],
+      seenSet
+    );
+    const q2False = pickByLevels(
+      pools.q2.filter((q) => !q.isCorrect),
+      [[2], [3]],
+      seenSet
+    );
+    const q2 = [...q2True, ...q2False]
+      .sort((a, b) => a.difficulty - b.difficulty)
+      .map(prepareItem);
+
+    // Quest 3 (3 rodadas): progressão Nível 3 -> Nível 4
+    const q3 = pickByLevels(pools.q3, [[3], [3, 4], [4]], seenSet).map(prepareItem);
+
+    // 5 questões extras (Nível 3-4) sem repetir as da partida atual
     const usedNow = new Set([...q1, ...q2, ...q3].map((q) => q.id));
-    const extras = shuffle([
-      ...pickUnseen(quest1Pool, 2, seenSet, usedNow),
-      ...pickUnseen(quest2Pool, 2, seenSet, usedNow),
-      ...pickUnseen(quest3Pool, 1, seenSet, usedNow)
-    ]).map(prepareItem);
+    const extras = [
+      ...pickByLevels(pools.q1, [[2, 3], [3]], seenSet, usedNow),
+      ...pickByLevels(pools.q2, [[3], [2, 3]], seenSet, usedNow),
+      ...pickByLevels(pools.q3, [[4, 3]], seenSet, usedNow)
+    ]
+      .sort((a, b) => a.difficulty - b.difficulty)
+      .map(prepareItem);
 
     saveSeenIds(seenSet);
 
     return { q1, q2, q3, extras };
   }
 
+  function buildTrainingDeck() {
+    const pools = getMergedPools();
+    const trQ1 = shuffle(pools.training.filter((q) => q.type === "q1"))[0];
+    const trQ2 = shuffle(pools.training.filter((q) => q.type === "q2"))[0];
+    const trQ3 = shuffle(pools.training.filter((q) => q.type === "q3"))[0];
+    return [trQ1, trQ2, trQ3].filter(Boolean).map(prepareItem);
+  }
+
   return {
     buildSessionDeck,
+    buildTrainingDeck,
+    getDifficultyInfo,
     shuffle
   };
 })();
