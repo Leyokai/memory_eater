@@ -9,6 +9,7 @@
     hp: MAX_HP,
     xp: 0,
     combo: 0,
+    snared: false,
     questionsPlayed: 0,
     questIndex: 1, // 1, 2, 3, 4 (extras)
     stepIndex: 0,
@@ -386,6 +387,7 @@
     state.hp = MAX_HP;
     state.xp = 0;
     state.combo = 0;
+    state.snared = false;
     state.questionsPlayed = 0;
     state.questIndex = 1;
     state.stepIndex = 0;
@@ -411,7 +413,11 @@
       els.questLabel.textContent = "QUEST 1 / 3";
       els.stepTitle.textContent = "🎰 The Snare Spell";
       els.stepCounter.textContent = `${state.stepIndex + 1} de ${list.length}`;
-      setMonsterState("snared", '"Hey! Let me go!"');
+      if (state.snared) {
+        setMonsterState("snared", '"Hey! Let me go!"');
+      } else {
+        setMonsterState("idle", '"Catch me if you can!"');
+      }
       renderQuest1(item);
     } else if (state.questIndex === 2) {
       const list = state.deck.q2;
@@ -513,6 +519,10 @@
         if (chosen.correct) {
           state.correctActions += 1;
           applyDamage(100);
+          if (state.questIndex === 1) {
+            state.snared = true;
+            setMonsterState("snared", '"Hey! I am snared!"');
+          }
           showFeedback("is-correct", "Feitiço acertado! (-100 HP)", item.explanation, item.speak);
         } else {
           btn.classList.add("wrong");
