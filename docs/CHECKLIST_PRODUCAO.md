@@ -27,7 +27,7 @@ Documento vivo de acompanhamento para finalizar o jogo antes da apresentação n
   - [x] **Herói(s) na esquerda** e **Memory Eater na direita** (batalha frente a frente na horizontal, adaptada para tela de celular).
   - [x] **Animações de turno** (herói avança/lança magia para a direita; monstro contra-ataca para a esquerda; número de dano flutuando sobre o alvo).
   - [x] **Caixa de status/comandos** inspirada no menu clássico azul de RPG (com borda clara/dourada FECIT).
-- [ ] Definir e produzir a(s) sprite(s) do(s) **Herói(s)** (ex.: `hero-idle.png`, `hero-attack.png`, `hero-hit.png`).
+- [x] Definir e produzir a(s) sprite(s) do(s) **Herói(s)** (`hero-idle.png`, `hero-attack.png`, `hero-hit.png`) e do **Boss** (`memory-eater-*.png`).
 
 ### 3. Revisão Pedagógica das Questões
 - [x] **Rever as 30 questões** utilizadas em [`js/questions.js`](../js/questions.js):

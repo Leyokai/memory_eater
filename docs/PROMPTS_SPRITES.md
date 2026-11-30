@@ -162,3 +162,28 @@ HD 16-bit JRPG pixel art spell icon, crisp sharp pixel clusters with dark-navy o
 ```text
 HD 16-bit JRPG pixel art UI icon, crisp sharp pixel clusters with dark-navy outline (#10203E), no blur. Front 3/4 view, centered with generous margin. A compact classroom whiteboard with a deep navy (#1B3870) and gold (#FFB726) wooden frame, a small colorful marker tray at the bottom, and abstract wavy colored chalk/marker lines on the white surface (strictly unreadable abstract lines, zero real letters or words). Isolated on pure solid white (#FFFFFF) background. No floor shadow, no scenery, no text, no letters.
 ```
+
+---
+
+## 🧩 Bônus: Prompts de *Sprite Sheet* (Várias Poses em 1 Imagem Só)
+> Gere em formato **horizontal / widescreen (16:9)** no **ChatGPT** ou **Gemini**. Depois de salvar na pasta, eu recorto automaticamente cada quadro e removo o fundo branco com Python!
+
+### Sprite Sheet 1 — Boss *Memory Eater* (5 poses em 1 linha)
+```text
+Wide 16:9 horizontal 2D game sprite sheet in HD 16-bit JRPG pixel art (Final Fantasy VI Pixel Remaster style), crisp sharp pixel clusters, uniform dark-navy outline (#10203E), no anti-aliasing blur. Show the EXACT SAME character in 5 evenly spaced poses arranged in a single horizontal row from left to right, with generous empty white space between each pose, NO grid lines, NO boxes, NO text or labels. Character: a mischievous round purple-indigo slime monster (#4338CA to #818CF8) with one large expressive white central eye, two short cyan-tipped antennae horns (#38BDF8), two-fang mouth, short arms and legs, ALWAYS facing LEFT:
+1) Pose 1 (far left): Idle stance, holding a glowing golden memory orb (#FFB726).
+2) Pose 2: Snared/trapped, tightly wrapped in glowing golden and cyan magical energy ropes, wide panicked eye.
+3) Pose 3: Attacking lunge forward to the left, angry eyebrow, roaring mouth, fiery orange-red pixel aura.
+4) Pose 4: Taking damage/hit, recoiling backward, eye squeezed shut in pain (">"), small yellow impact stars.
+5) Pose 5 (far right): Defeated, collapsed flat on the ground, dimmed purple colors, dizzy X-shaped eye, tiny spiral stars above head.
+Isolated on a completely flat, solid pure white (#FFFFFF) background. No floor shadows, no scenery, no text, no numbers.
+```
+
+### Sprite Sheet 2 — Heróis Guardiões (3 poses em 1 linha)
+```text
+Wide 16:9 horizontal 2D game sprite sheet in HD 16-bit JRPG pixel art (Final Fantasy VI Pixel Remaster style), crisp sharp pixel clusters, uniform dark-navy outline (#10203E), no anti-aliasing blur. Show the EXACT SAME hero duo in 3 evenly spaced poses arranged in a single horizontal row from left to right, with generous empty white space between each pose, NO grid lines, NO boxes, NO text or labels. Character duo (two chibi JRPG student heroes in staggered diagonal formation, ALWAYS facing RIGHT — back-top knight-scholar in deep navy #1B3870 and warm gold #FFB726 armor with a golden quill-sword; front-bottom black-mage scholar in pointed gold #FFCB00 hat, royal blue #2E3192 cloak, and cyan crystal staff):
+1) Pose 1 (left): Battle-ready idle stance facing right.
+2) Pose 2 (center): Synchronized attack lunge to the right, swinging the golden quill-sword with a yellow slash arc and shooting cyan-gold magic sparks from the staff.
+3) Pose 3 (right): Hit/guard recoil stepping back to the left, raising weapons defensively with a small orange-red impact flash.
+Isolated on a completely flat, solid pure white (#FFFFFF) background. No floor shadows, no scenery, no text, no numbers.
+```

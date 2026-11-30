@@ -1,4 +1,4 @@
-const CACHE_NAME = "memory-eater-fecit-v6";
+const CACHE_NAME = "memory-eater-fecit-v7";
 
 const CORE_ASSETS = [
   "./",
@@ -10,7 +10,15 @@ const CORE_ASSETS = [
   "./js/questions.js",
   "./js/game.js",
   "./icons/icon-192.png",
-  "./icons/icon-512.png"
+  "./icons/icon-512.png",
+  "./assets/sprites/boss/memory-eater-idle.png",
+  "./assets/sprites/boss/memory-eater-snared.png",
+  "./assets/sprites/boss/memory-eater-attacking.png",
+  "./assets/sprites/boss/memory-eater-hit.png",
+  "./assets/sprites/boss/memory-eater-defeated.png",
+  "./assets/sprites/hero/hero-idle.png",
+  "./assets/sprites/hero/hero-attack.png",
+  "./assets/sprites/hero/hero-hit.png"
 ];
 
 self.addEventListener("install", (event) => {

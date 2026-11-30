@@ -7,3 +7,6 @@
 Thumbs.db
 desktop.ini
 *.log
+
+# Folhas brutas de sprites (usadas apenas para recorte local)
+assets/sprites/_sheets/
