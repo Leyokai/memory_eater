@@ -85,9 +85,8 @@
   function spriteCard(spriteName, baseVerb, thirdVerb, speakPhrase) {
     return `
       <div class="sprite-card">
-        <div class="sprite-placeholder">
-          <span class="sprite-placeholder-icon">🖼️</span>
-          <span>Espaço para sprite:<br><code>${spriteName}</code></span>
+        <div class="verb-sprite-wrap">
+          <img class="verb-sprite" src="assets/sprites/verbs/${spriteName}" alt="${baseVerb} - ${thirdVerb}" />
         </div>
         <div class="sprite-verb-label">${baseVerb} → <span>${thirdVerb}</span></div>
         ${speakPhrase ? `<button class="speak-btn" type="button" data-say="${speakPhrase}" style="min-height:36px; min-width:36px; font-size:0.95rem;">🔊</button>` : ""}

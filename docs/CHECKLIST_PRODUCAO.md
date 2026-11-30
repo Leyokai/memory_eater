@@ -36,9 +36,9 @@ Documento vivo de acompanhamento para finalizar o jogo antes da apresentação n
   - [x] Ajustar banco para evitar repetição entre Quest 1 e Quest 2 e equilibrar Quest 2 (6 certas / 6 erradas).
 
 ### 4. Produção e Integração das Sprites
-- [ ] Produzir as sprites listadas em [`LISTA_DE_SPRITES.md`](LISTA_DE_SPRITES.md) (+ sprites dos Heróis para a arena *Final Fantasy*) e salvar em `assets/sprites/`.
-- [ ] Substituir os placeholders (`Espaço para sprite`) do Tutorial pelas imagens reais.
-- [ ] Substituir o SVG provisório do *Memory Eater* e os emojis de **Baú / Lixeira / Laço** pelas sprites finais.
+- [x] Produzir as sprites listadas em [`LISTA_DE_SPRITES.md`](LISTA_DE_SPRITES.md) (+ sprites dos Heróis para a arena *Final Fantasy* + `Arena.png`) e salvar em `assets/sprites/`.
+- [x] Substituir os placeholders (`Espaço para sprite`) do Tutorial pelas imagens reais.
+- [x] Substituir o SVG provisório do *Memory Eater* e os emojis de **Baú / Lixeira / Laço / Lousa / Tutorial** pelas sprites finais.
 
 ### 5. Testes Finais e Estande FECIT
 - [ ] Testar o fluxo completo em celulares reais (**Android** e **iPhone**), verificando instalação como app (PWA), áudio `en-US`, leitura em tela estreita (`360px`) e tempo médio de partida (2–4 min).
