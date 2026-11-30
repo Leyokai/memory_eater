@@ -838,10 +838,11 @@
   els.btnCloseHelp.addEventListener("click", closeHelpModal);
   els.helpBackdrop.addEventListener("click", closeHelpModal);
 
-  // Instalação PWA (Botão explícito + fallback iOS/Desktop)
+  // Instalação PWA (Botão explícito no topo e na tela inicial + fallback iOS/Desktop)
   let deferredInstallPrompt = null;
   const installBox = document.getElementById("install-box");
   const installBtn = document.getElementById("btn-install-app");
+  const installTopBtn = document.getElementById("btn-install-top");
   const installHint = document.getElementById("install-hint");
   const installModal = document.getElementById("install-modal");
   const installBackdrop = document.getElementById("install-backdrop");
@@ -851,8 +852,9 @@
     window.matchMedia("(display-mode: standalone)").matches ||
     window.navigator.standalone === true;
 
-  if (isStandalone && installBox) {
-    installBox.classList.add("hidden");
+  if (isStandalone) {
+    if (installBox) installBox.classList.add("hidden");
+    if (installTopBtn) installTopBtn.style.display = "none";
   }
 
   window.addEventListener("beforeinstallprompt", (e) => {
@@ -868,6 +870,7 @@
       installBtn.classList.add("installed");
       installBtn.textContent = "✓ App Instalado!";
     }
+    if (installTopBtn) installTopBtn.style.display = "none";
     if (installHint) installHint.textContent = "O jogo já está na sua tela inicial.";
   });
 
@@ -879,18 +882,19 @@
     if (installModal) installModal.classList.add("hidden");
   }
 
-  if (installBtn) {
-    installBtn.addEventListener("click", () => {
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        deferredInstallPrompt.userChoice.then(() => {
-          deferredInstallPrompt = null;
-        });
-      } else {
-        openInstallModal();
-      }
-    });
+  function handleInstallClick() {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      deferredInstallPrompt.userChoice.then(() => {
+        deferredInstallPrompt = null;
+      });
+    } else {
+      openInstallModal();
+    }
   }
+
+  if (installBtn) installBtn.addEventListener("click", handleInstallClick);
+  if (installTopBtn) installTopBtn.addEventListener("click", handleInstallClick);
 
   if (btnCloseInstall) btnCloseInstall.addEventListener("click", closeInstallModal);
   if (installBackdrop) installBackdrop.addEventListener("click", closeInstallModal);
