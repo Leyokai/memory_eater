@@ -31,6 +31,7 @@
     start: document.getElementById("screen-start"),
     tutorial: document.getElementById("screen-tutorial"),
     training: document.getElementById("screen-training"),
+    bossIntro: document.getElementById("screen-boss-intro"),
     game: document.getElementById("screen-game"),
     result: document.getElementById("screen-result")
   };
@@ -75,6 +76,7 @@
     btnReplay: document.getElementById("btn-replay"),
     btnReplayTut: document.getElementById("btn-replay-tut"),
     btnResultHome: document.getElementById("btn-result-home"),
+    btnBossIntroGo: document.getElementById("btn-boss-intro-go"),
     btnHomeTop: document.getElementById("btn-home-top"),
     brandHome: document.getElementById("brand-home"),
     btnSound: document.getElementById("btn-sound"),
@@ -129,10 +131,64 @@
     `;
   }
 
+  const tutStep1Checks = [
+    {
+      q: "⚡ Descoberta: qual forma é exclusiva de He / She / It?",
+      opts: [
+        { label: "are", ans: "wrong", msg: "❌ 'are' é usado com You, We e They." },
+        { label: "is", ans: "correct", msg: "✅ Isso! 'He / She / It' usa 'is'!" }
+      ]
+    },
+    {
+      q: "⚡ Descoberta: qual forma do 'To Be' combina apenas com 'I'?",
+      opts: [
+        { label: "am", ans: "correct", msg: "✅ Perfeito! 'I' sempre usa 'am'!" },
+        { label: "is", ans: "wrong", msg: "❌ 'is' é só para He / She / It." }
+      ]
+    },
+    {
+      q: "⚡ Descoberta: qual forma usamos com 'We' e 'They'?",
+      opts: [
+        { label: "is", ans: "wrong", msg: "❌ 'is' é singular (He / She / It)." },
+        { label: "are", ans: "correct", msg: "✅ Muito bem! 'We / They' usam 'are'!" }
+      ]
+    }
+  ];
+
+  const tutStep3Checks = [
+    {
+      q: '⚡ Teste rápido: qual completa "He ___ loudly"?',
+      opts: [
+        { label: "sing", ans: "wrong", msg: "❌ Quase! Com He/She/It o verbo precisa de -s." },
+        { label: "sings", ans: "correct", msg: "✅ Isso! Com He, o verbo ganha -s: sings!" }
+      ]
+    },
+    {
+      q: '⚡ Teste rápido: qual completa "They ___ loudly"?',
+      opts: [
+        { label: "sing", ans: "correct", msg: "✅ Isso! Com They, o verbo fica normal: sing!" },
+        { label: "sings", ans: "wrong", msg: "❌ 'sings' é só para He / She / It." }
+      ]
+    },
+    {
+      q: '⚡ Teste rápido: qual completa "She ___ every day"?',
+      opts: [
+        { label: "sings", ans: "correct", msg: "✅ Perfeito! Com She, o verbo ganha -s: sings!" },
+        { label: "sing", ans: "wrong", msg: "❌ Com He / She / It precisamos do -s!" }
+      ]
+    }
+  ];
+
+  function pickRandomCheck(list) {
+    return list[Math.floor(Math.random() * list.length)];
+  }
+
   const tutorialSteps = [
     {
       badge: "📘 TUTORIAL • 1 DE 7 (SLIDE 3)",
-      render: () => `
+      render: () => {
+        const chk = pickRandomCheck(tutStep1Checks);
+        return `
         <h2>1. O Verbo Irregular 'To Be'</h2>
         <p style="font-size:0.88rem; color:#94a3b8;">Observe como o verbo muda dependendo do pronome:</p>
         <div class="pronoun-table">
@@ -142,14 +198,14 @@
           <div class="pronoun-row"><span>We / They</span><strong>are</strong></div>
         </div>
         <div class="tut-mini-check">
-          <strong>⚡ Descoberta: qual forma é exclusiva de He / She / It?</strong>
+          <strong>${chk.q}</strong>
           <div class="tut-mini-options">
-            <button class="option-btn" type="button" data-tut-ans="wrong" data-tut-msg="❌ 'are' é usado com You, We e They.">are</button>
-            <button class="option-btn" type="button" data-tut-ans="correct" data-tut-msg="✅ Isso! 'He / She / It' usa 'is'!">is</button>
+            ${chk.opts.map((o) => `<button class="option-btn" type="button" data-tut-ans="${o.ans}" data-tut-msg="${o.msg}">${o.label}</button>`).join("")}
           </div>
           <span id="tut-mini-feedback" style="font-size:0.84rem; color:#94a3b8;">Toque na resposta certa!</span>
         </div>
-      `
+      `;
+      }
     },
     {
       badge: "📘 TUTORIAL • 2 DE 7 (SLIDE 4)",
@@ -161,7 +217,7 @@
           <div class="pronoun-row accent" style="grid-column: 1 / -1;"><span>He / She / It</span><strong>runs (+s)</strong></div>
         </div>
         <div class="sprite-grid" style="grid-template-columns: 1fr;">
-          ${spriteCard("verb-run.png", "run", "runs", "She runs fast.")}
+          ${spriteCard("verb-run.png", "run", "runs", "He runs fast.")}
         </div>
         <div class="tut-box">
           <span class="tut-box-title">💡 Percebeu o padrão?</span>
@@ -171,7 +227,9 @@
     },
     {
       badge: "📘 TUTORIAL • 3 DE 7 (SLIDE 5)",
-      render: () => `
+      render: () => {
+        const chk = pickRandomCheck(tutStep3Checks);
+        return `
         <h2>3. O Verbo 'To Sing' (Cantar)</h2>
         <div class="pronoun-table">
           <div class="pronoun-row"><span>I / You</span><strong>sing</strong></div>
@@ -182,14 +240,14 @@
           ${spriteCard("verb-sing.png", "sing", "sings", "He sings loudly.")}
         </div>
         <div class="tut-mini-check">
-          <strong>⚡ Teste rápido: qual completa "She ___ loudly"?</strong>
+          <strong>${chk.q}</strong>
           <div class="tut-mini-options">
-            <button class="option-btn" type="button" data-tut-ans="wrong" data-tut-msg="❌ Quase! Com He/She/It o verbo precisa de -s.">sing</button>
-            <button class="option-btn" type="button" data-tut-ans="correct" data-tut-msg="✅ Isso! Com She, o verbo ganha -s: sings!">sings</button>
+            ${chk.opts.map((o) => `<button class="option-btn" type="button" data-tut-ans="${o.ans}" data-tut-msg="${o.msg}">${o.label}</button>`).join("")}
           </div>
           <span id="tut-mini-feedback" style="font-size:0.84rem; color:#94a3b8;">Toque na resposta certa!</span>
         </div>
-      `
+      `;
+      }
     },
     {
       badge: "📘 TUTORIAL • 4 DE 7 (SLIDE 6)",
@@ -206,10 +264,10 @@
           </div>
         </div>
         <div class="sprite-grid">
-          ${spriteCard("verb-sing.png", "sing", "sings", "She sings.")}
+          ${spriteCard("verb-sing.png", "sing", "sings", "He sings.")}
           ${spriteCard("verb-run.png", "run", "runs", "He runs.")}
-          ${spriteCard("verb-laugh.png", "laugh", "laughs", "She laughs.")}
-          ${spriteCard("verb-jump.png", "jump", "jumps", "It jumps.")}
+          ${spriteCard("verb-laugh.png", "laugh", "laughs", "He laughs.")}
+          ${spriteCard("verb-jump.png", "jump", "jumps", "He jumps.")}
         </div>
       `
     },
@@ -222,9 +280,9 @@
           <p>Com <strong>He / She / It</strong>, adicionamos <strong>-es</strong> no final:</p>
         </div>
         <div class="sprite-grid">
-          ${spriteCard("verb-fix.png", "fix", "fixes", "She fixes.")}
+          ${spriteCard("verb-fix.png", "fix", "fixes", "He fixes.")}
           ${spriteCard("verb-go.png", "go", "goes", "He goes.")}
-          ${spriteCard("verb-wish.png", "wish", "wishes", "She wishes.")}
+          ${spriteCard("verb-wish.png", "wish", "wishes", "He wishes.")}
           ${spriteCard("verb-buzz.png", "buzz", "buzzes", "It buzzes.")}
         </div>
       `
@@ -239,7 +297,7 @@
         </div>
         <div class="sprite-grid three-col">
           ${spriteCard("verb-carry.png", "carry", "carries", "He carries.")}
-          ${spriteCard("verb-cry.png", "cry", "cries", "She cries.")}
+          ${spriteCard("verb-cry.png", "cry", "cries", "He cries.")}
           ${spriteCard("verb-tidy.png", "tidy", "tidies", "He tidies.")}
         </div>
       `
@@ -253,9 +311,9 @@
           <p>Apenas adicionamos <strong>-s</strong> normalmente:</p>
         </div>
         <div class="sprite-grid three-col">
-          ${spriteCard("verb-say.png", "say", "says", "She says hi.")}
+          ${spriteCard("verb-say.png", "say", "says", "He says hi.")}
           ${spriteCard("verb-play.png", "play", "plays", "He plays.")}
-          ${spriteCard("verb-buy.png", "buy", "buys", "She buys.")}
+          ${spriteCard("verb-buy.png", "buy", "buys", "He buys.")}
         </div>
         <div class="tut-box">
           <span class="tut-box-title">🛡️ Lembrete para a Batalha:</span>
@@ -396,10 +454,14 @@
     state.feedbackSpeakText = speakText || "";
     els.btnFeedbackSpeak.classList.toggle("hidden", !state.feedbackSpeakText);
     els.feedbackBox.classList.remove("hidden");
+    const panel = els.questContent && els.questContent.closest(".quest-panel");
+    if (panel) panel.classList.add("is-answered");
   }
 
   function hideFeedback() {
     els.feedbackBox.classList.add("hidden");
+    const panel = els.questContent && els.questContent.closest(".quest-panel");
+    if (panel) panel.classList.remove("is-answered");
   }
 
   function updateDiffBadge(badgeEl, item) {
@@ -427,11 +489,15 @@
     state.trainingSpeakText = speakText || "";
     els.btnTrainFeedbackSpeak.classList.toggle("hidden", !state.trainingSpeakText);
     els.trainingFeedback.classList.remove("hidden");
+    const panel = els.trainingContent && els.trainingContent.closest(".quest-panel");
+    if (panel) panel.classList.add("is-answered");
   }
 
   function renderTrainingStep() {
     els.trainingFeedback.classList.add("hidden");
     els.btnTrainNext.classList.remove("hidden");
+    const panel = els.trainingContent && els.trainingContent.closest(".quest-panel");
+    if (panel) panel.classList.remove("is-answered");
 
     const list = state.trainingDeck;
     const item = list[state.trainingStep];
@@ -464,6 +530,15 @@
         MemoryAudio.playError();
         showTrainingFeedback("is-partial", title, text, speakText);
       },
+      onGlanceHit: (title, text, speakText) => {
+        if (els.trainingHeroSlot) {
+          els.trainingHeroSlot.innerHTML = MemorySprites.renderHeroParty("attack");
+        }
+        MemoryAudio.playHit();
+        vibrateDevice(20);
+        els.trainReadiness.textContent = `Prontidão: ${state.trainingStep + 1} / ${list.length}`;
+        showTrainingFeedback("is-partial", title, text, speakText);
+      },
       onMiss: (title, text, speakText) => {
         if (els.trainingHeroSlot) {
           els.trainingHeroSlot.innerHTML = MemorySprites.renderHeroParty("hit");
@@ -494,7 +569,7 @@
       try {
         localStorage.setItem(TRAINING_DONE_KEY, "true");
       } catch (_) {}
-      startNewGame();
+      showScreen("bossIntro");
     }
   }
 
@@ -512,6 +587,10 @@
       },
       onHalfHit: (dmg) => {
         applyDamage(dmg || 50);
+      },
+      onGlanceHit: (title, text, speakText, dmg) => {
+        applyDamage(dmg || 50);
+        showFeedback("is-partial", title, text, speakText);
       },
       onPartial: (title, text, speakText) => {
         registerMiss();
@@ -915,12 +994,30 @@
           100
         );
       } else {
-        ctx.onMiss(
-          `Ordem esperada: "${targetSentence}"`,
-          item.explanation,
-          item.speak,
-          '"Wrong order!"'
-        );
+        const matches = state.builderSelected.filter(
+          (idx, pos) => item.shuffledTokens[idx] === item.targetTokens[pos]
+        ).length;
+        const accuracyRatio = item.targetTokens.length > 0 ? matches / item.targetTokens.length : 0;
+
+        if (accuracyRatio >= 0.5 && typeof ctx.onGlanceHit === "function") {
+          if (!ctx.isTraining) state.correctActions += 0.5;
+          MemoryAudio.speakEnglish(item.speak);
+          ctx.onGlanceHit(
+            ctx.isTraining
+              ? "Quase lá! Faltou ajustar a ordem."
+              : "Feitiço instável! (-50 HP de raspão)",
+            `Ordem esperada: "${targetSentence}". ${item.explanation}`,
+            item.speak,
+            50
+          );
+        } else {
+          ctx.onMiss(
+            `Ordem esperada: "${targetSentence}"`,
+            item.explanation,
+            item.speak,
+            '"Wrong order!"'
+          );
+        }
       }
     });
 
@@ -1028,6 +1125,7 @@
   }
 
   els.btnStart.addEventListener("click", startNewGame);
+  if (els.btnBossIntroGo) els.btnBossIntroGo.addEventListener("click", startNewGame);
   els.btnReplay.addEventListener("click", startNewGame);
   els.btnReplayTut.addEventListener("click", startTutorial);
   if (els.btnResultHome) els.btnResultHome.addEventListener("click", goHome);

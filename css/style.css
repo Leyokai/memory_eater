@@ -1457,3 +1457,74 @@ code {
 .score-badge {
   white-space: nowrap;
 }
+
+/* Tela de Transição Boss Encounter */
+.boss-intro-card {
+  background: linear-gradient(160deg, var(--fecit-navy) 0%, var(--fecit-ink) 100%);
+  border: 2px solid var(--fecit-gold);
+  border-radius: var(--radius-lg);
+  padding: 18px 16px;
+  text-align: center;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.boss-alert-pill {
+  background: rgba(239, 68, 68, 0.25);
+  border: 1px solid #ef4444;
+  color: #fecaca;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+
+.boss-intro-card h2 {
+  font-size: 1.45rem;
+  color: var(--fecit-yellow);
+}
+
+.boss-intro-text {
+  font-size: 0.92rem;
+  color: #E5E6E8;
+  line-height: 1.45;
+}
+
+.boss-intro-arena {
+  width: 100%;
+}
+
+/* Compactação Mobile + Feedback no lugar das opções (Zero Rolagem) */
+.arena-visual.ff-arena {
+  min-height: 158px;
+  padding: 12px 10px 8px;
+}
+
+.ff-arena .hero-stage,
+.ff-arena .monster-stage {
+  width: 106px;
+  height: 100px;
+}
+
+.quest-panel {
+  padding: 12px 14px;
+  gap: 9px;
+}
+
+.option-btn {
+  min-height: 46px;
+  padding: 10px 12px;
+}
+
+.quest-panel.is-answered .options-grid,
+.quest-panel.is-answered .builder-bank,
+.quest-panel.is-answered .builder-actions,
+.quest-panel.is-answered [data-q2="correction"],
+.quest-panel.is-answered .spinner-bar {
+  display: none;
+}

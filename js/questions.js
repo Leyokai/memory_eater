@@ -538,9 +538,18 @@ window.MemoryQuestions = (function () {
 
   function buildTrainingDeck() {
     const pools = getMergedPools();
-    const trQ1 = shuffle(pools.training.filter((q) => q.type === "q1"))[0];
-    const trQ2 = shuffle(pools.training.filter((q) => q.type === "q2"))[0];
-    const trQ3 = shuffle(pools.training.filter((q) => q.type === "q3"))[0];
+    const seenSet = loadSeenIds();
+
+    // Conecta o Treinamento ao grande banco (62 questões) sorteando Nível 1-2 variados
+    const q1Pool = [...pools.q1, ...pools.training.filter((q) => q.type === "q1")];
+    const q2Pool = [...pools.q2, ...pools.training.filter((q) => q.type === "q2")];
+    const q3Pool = [...pools.q3, ...pools.training.filter((q) => q.type === "q3")];
+
+    const trQ1 = pickByLevels(q1Pool, [[1, 2]], seenSet)[0];
+    const trQ2 = pickByLevels(q2Pool, [[2, 1]], seenSet)[0];
+    const trQ3 = pickByLevels(q3Pool, [[2, 3]], seenSet)[0];
+
+    saveSeenIds(seenSet);
     return [trQ1, trQ2, trQ3].filter(Boolean).map(prepareItem);
   }
 
