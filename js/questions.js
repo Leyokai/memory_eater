@@ -28,16 +28,16 @@ window.MemoryQuestions = (function () {
       id: "q1_02",
       type: "q1",
       spinnerPronoun: "She",
-      spinnerTopic: "Home",
+      spinnerTopic: "Wishes",
       prompt: "🎰 A roleta sorteou! Qual opção completa?",
-      sentence: "She ___ the broken tap at home.",
-      speak: "She fixes the broken tap at home.",
+      sentence: "She ___ for a new bike.",
+      speak: "She wishes for a new bike.",
       options: [
-        { text: "fixes", correct: true },
-        { text: "fix", correct: false },
-        { text: "fixs", correct: false }
+        { text: "wishes", correct: true },
+        { text: "wish", correct: false },
+        { text: "wishs", correct: false }
       ],
-      explanation: "Verbos terminados em '-x' (fix) ganham '-es' com 'He/She/It' → fixes!"
+      explanation: "Verbos terminados em '-sh' (wish) ganham '-es' com 'He/She/It' → wishes!"
     },
     {
       id: "q1_03",
@@ -282,24 +282,18 @@ window.MemoryQuestions = (function () {
     {
       id: "q2_11",
       type: "q2",
-      sentence: "She know the answer.",
-      speak: "She know the answer.",
-      isCorrect: false,
-      correctionPrompt: "Erro encontrado! Qual é a frase certa?",
-      correctionOptions: [
-        { text: "She knows the answer.", correct: true },
-        { text: "She knowing the answer.", correct: false },
-        { text: "She knowes the answer.", correct: false }
-      ],
-      explanation: "Com 'She', o verbo 'know' ganha '-s': She knows the answer."
+      sentence: "Does he play soccer?",
+      speak: "Does he play soccer?",
+      isCorrect: true,
+      explanation: "Tesouro! Em perguntas com 'He', usamos 'Does' no início e o verbo 'play' fica normal (sem '-s')."
     },
     {
       id: "q2_12",
       type: "q2",
-      sentence: "Aisha speaks Farsi.",
-      speak: "Aisha speaks Farsi.",
+      sentence: "Aisha speaks English.",
+      speak: "Aisha speaks English.",
       isCorrect: true,
-      explanation: "Tesouro! 'Aisha' (= She) recebe '-s' no verbo 'speak': Aisha speaks Farsi."
+      explanation: "Tesouro! 'Aisha' (= She) recebe '-s' no verbo 'speak': Aisha speaks English."
     }
   ];
 

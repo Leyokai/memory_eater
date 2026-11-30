@@ -1,4 +1,4 @@
-const CACHE_NAME = "memory-eater-fecit-v4";
+const CACHE_NAME = "memory-eater-fecit-v5";
 
 const CORE_ASSETS = [
   "./",

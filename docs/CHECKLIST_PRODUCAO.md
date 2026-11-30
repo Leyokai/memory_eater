@@ -30,10 +30,10 @@ Documento vivo de acompanhamento para finalizar o jogo antes da apresentação n
 - [ ] Definir e produzir a(s) sprite(s) do(s) **Herói(s)** (ex.: `hero-idle.png`, `hero-attack.png`, `hero-hit.png`).
 
 ### 3. Revisão Pedagógica das Questões
-- [ ] **Rever as 30 questões** utilizadas em [`js/questions.js`](../js/questions.js):
-  - [ ] Conferir nível de dificuldade para visitantes variados da feira (6º ano, colegas, pais e avaliadores).
-  - [ ] Verificar clareza dos enunciados, explicações curtas em português e frases em inglês.
-  - [ ] Ajustar ou incluir novas questões se necessário.
+- [x] **Rever as 30 questões** utilizadas em [`js/questions.js`](../js/questions.js):
+  - [x] Conferir nível de dificuldade para visitantes variados da feira (6º ano, colegas, pais e avaliadores).
+  - [x] Verificar clareza dos enunciados, explicações curtas em português e frases em inglês.
+  - [x] Ajustar banco para evitar repetição entre Quest 1 e Quest 2 e equilibrar Quest 2 (6 certas / 6 erradas).
 
 ### 4. Produção e Integração das Sprites
 - [ ] Produzir as sprites listadas em [`LISTA_DE_SPRITES.md`](LISTA_DE_SPRITES.md) (+ sprites dos Heróis para a arena *Final Fantasy*) e salvar em `assets/sprites/`.
