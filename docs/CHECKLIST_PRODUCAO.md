@@ -1,0 +1,45 @@
+# 📋 Checklist de Produção — *The Memory Eater: Present Simple Quest*
+
+Documento vivo de acompanhamento para finalizar o jogo antes da apresentação na **V FECIT 2026**.
+
+---
+
+## ✅ Já Concluído (Protótipo Funcional + PWA no GitHub)
+- [x] Estrutura *mobile-first* publicada no GitHub Pages (`https://leyokai.github.io/memory_eater/`)
+- [x] Configuração **PWA instalável** (`manifest.json`, `sw.js`, `.nojekyll`, ícones `192×192` e `512×512`) com botão **`📲 Instalar`** no topo e na tela inicial
+- [x] **Tutorial interativo** em 7 passos (baseado nos Slides 3 a 9 do PPTX) com espaços reservados para sprites
+- [x] **3 Quests + Golpe Extra:**
+  - [x] Quest 1 (*The Snare Spell*) com Roleta Pronome + Tema
+  - [x] Quest 2 (*Baú do Tesouro vs. Lixeira*) com identificação + correção em 2 etapas
+  - [x] Quest 3 (*Help Board Strike*) com montagem de frases por toque e *Help Board* bloqueado
+  - [x] Banco de **30 questões** com anti-repetição via `localStorage` + até **5 questões extras** + condição de derrota se o monstro sobreviver
+- [x] Lapidações iniciais: Combo (`🔥 2x`+), vibração tátil, botão `🔊` no feedback e guia [LISTA_DE_SPRITES.md](LISTA_DE_SPRITES.md)
+
+---
+
+## 🎯 Próximas Tarefas (Para Finalizar para a FECIT)
+
+### 1. Visual e Cores (Identidade FECIT)
+- [ ] **Rever as cores do app** para deixá-las ainda mais próximas às cores oficiais da FECIT (comparando diretamente com o banner e cabeçalho oficial: `#2E3192`, `#1B3870`, `#FFB726`, `#FFCB00`, `#E5E6E8`).
+
+### 2. Arena de Batalha Estilo *Final Fantasy* (JRPG)
+- [ ] **Rever o layout da arena de batalha** para seguir o estilo clássico de *Final Fantasy*:
+  - [ ] **Herói(s) na esquerda** e **Memory Eater na direita** (batalha frente a frente na horizontal, adaptada para tela de celular).
+  - [ ] **Animações de turno** (herói avança/lança magia para a direita; monstro contra-ataca para a esquerda; número de dano flutuando sobre o alvo).
+  - [ ] **Caixa de status/comandos** inspirada no menu clássico azul de RPG (com borda clara/dourada FECIT).
+- [ ] Definir e produzir a(s) sprite(s) do(s) **Herói(s)** (ex.: `hero-idle.png`, `hero-attack.png`, `hero-hit.png`).
+
+### 3. Revisão Pedagógica das Questões
+- [ ] **Rever as 30 questões** utilizadas em [`js/questions.js`](../js/questions.js):
+  - [ ] Conferir nível de dificuldade para visitantes variados da feira (6º ano, colegas, pais e avaliadores).
+  - [ ] Verificar clareza dos enunciados, explicações curtas em português e frases em inglês.
+  - [ ] Ajustar ou incluir novas questões se necessário.
+
+### 4. Produção e Integração das Sprites
+- [ ] Produzir as sprites listadas em [`LISTA_DE_SPRITES.md`](LISTA_DE_SPRITES.md) (+ sprites dos Heróis para a arena *Final Fantasy*) e salvar em `assets/sprites/`.
+- [ ] Substituir os placeholders (`Espaço para sprite`) do Tutorial pelas imagens reais.
+- [ ] Substituir o SVG provisório do *Memory Eater* e os emojis de **Baú / Lixeira / Laço** pelas sprites finais.
+
+### 5. Testes Finais e Estande FECIT
+- [ ] Testar o fluxo completo em celulares reais (**Android** e **iPhone**), verificando instalação como app (PWA), áudio `en-US`, leitura em tela estreita (`360px`) e tempo médio de partida (2–4 min).
+- [ ] Gerar e imprimir o **QR Code** oficial apontando para `https://leyokai.github.io/memory_eater/` para colocar no estande da FECIT.
