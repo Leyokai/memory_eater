@@ -20,7 +20,7 @@ Documento vivo de acompanhamento para finalizar o jogo antes da apresentação n
 ## 🎯 Próximas Tarefas (Para Finalizar para a FECIT)
 
 ### 1. Visual e Cores (Identidade FECIT)
-- [ ] **Rever as cores do app** para deixá-las ainda mais próximas às cores oficiais da FECIT (comparando diretamente com o banner e cabeçalho oficial: `#2E3192`, `#1B3870`, `#FFB726`, `#FFCB00`, `#E5E6E8`).
+- [x] **Rever as cores do app** para deixá-las ainda mais próximas às cores oficiais da FECIT (comparando diretamente com o banner e cabeçalho oficial: `#2E3192`, `#1B3870`, `#FFB726`, `#FFCB00`, `#E5E6E8` e `#F4F6FA`).
 
 ### 2. Arena de Batalha Estilo *Final Fantasy* (JRPG)
 - [ ] **Rever o layout da arena de batalha** para seguir o estilo clássico de *Final Fantasy*:

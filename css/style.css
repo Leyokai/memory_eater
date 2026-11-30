@@ -1,5 +1,5 @@
 :root {
-  /* Paleta Oficial V FECIT 2026 (extraída do banner institucional) */
+  /* Paleta Oficial V FECIT 2026 (extraída do cabeçalho e banner institucional) */
   --fecit-ink: #10203E;
   --fecit-navy: #1B3870;
   --fecit-royal: #2E3192;
@@ -7,26 +7,27 @@
   --fecit-gold: #FFB726;
   --fecit-yellow: #FFCB00;
   --fecit-gray: #E5E6E8;
+  --fecit-soft: #F4F6FA;
   --fecit-border: #C7D1E0;
 
-  --bg-deep: #0b162c;
-  --bg-card: var(--fecit-ink);
-  --bg-surface: var(--fecit-navy);
-  --border-subtle: rgba(199, 209, 224, 0.24);
-  --text-main: #f8fafc;
-  --text-muted: #cbd5e1;
-  --accent: var(--fecit-yellow);
-  --accent-strong: var(--fecit-gold);
+  --bg-deep: var(--fecit-gray);
+  --bg-card: #FFFFFF;
+  --bg-surface: var(--fecit-soft);
+  --border-subtle: var(--fecit-border);
+  --text-main: var(--fecit-ink);
+  --text-muted: #475569;
+  --accent: var(--fecit-royal);
+  --accent-strong: var(--fecit-navy);
   --purple: var(--fecit-royal);
-  --success: #22c55e;
-  --success-bg: rgba(34, 197, 94, 0.16);
-  --danger: #ef4444;
-  --danger-bg: rgba(239, 68, 68, 0.16);
-  --warning: var(--fecit-gold);
-  --warning-bg: rgba(255, 183, 38, 0.16);
+  --success: #16a34a;
+  --success-bg: #dcfce7;
+  --danger: #dc2626;
+  --danger-bg: #fee2e2;
+  --warning: #d97706;
+  --warning-bg: #fef3c7;
   --radius-lg: 18px;
   --radius-md: 12px;
-  --shadow-card: 0 14px 34px rgba(6, 14, 30, 0.55);
+  --shadow-card: 0 10px 26px rgba(16, 32, 62, 0.12);
 }
 
 * {
@@ -38,7 +39,7 @@
 
 html, body {
   min-height: 100%;
-  background: radial-gradient(circle at top, var(--fecit-navy) 0%, var(--fecit-ink) 55%, var(--bg-deep) 100%);
+  background: linear-gradient(180deg, var(--fecit-soft) 0%, var(--fecit-gray) 100%);
   color: var(--text-main);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.45;
@@ -49,18 +50,22 @@ html, body {
   max-width: 480px;
   min-height: 100dvh;
   margin: 0 auto;
-  padding: 12px 14px 28px;
+  padding: 0 14px 28px;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-/* Topbar */
+/* Topbar Oficial FECIT (Azul-marinho + Faixa Dourada) */
 .topbar {
+  margin: 0 -14px;
+  padding: 10px 14px;
+  background: linear-gradient(90deg, var(--fecit-navy) 0%, var(--fecit-royal) 100%);
+  border-bottom: 4px solid var(--fecit-gold);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 6px 4px;
+  box-shadow: 0 4px 14px rgba(16, 32, 62, 0.22);
 }
 
 .brand {
@@ -80,31 +85,31 @@ html, body {
 }
 
 .brand-title {
-  font-weight: 700;
+  font-weight: 800;
   font-size: 1rem;
-  color: var(--text-main);
+  color: #FFFFFF;
 }
 
 .topbar-actions {
   display: flex;
-  gap: 8px;
+  gap: 6px;
 }
 
 .icon-btn {
-  min-height: 40px;
-  min-width: 40px;
-  padding: 0 10px;
+  min-height: 38px;
+  min-width: 38px;
+  padding: 0 9px;
   border-radius: 10px;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  color: var(--text-main);
-  font-size: 0.95rem;
-  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 4px;
   transition: transform 0.12s ease, background 0.15s ease;
 }
 
@@ -158,22 +163,19 @@ html, body {
 }
 
 .tag-pill {
-  background: rgba(255, 183, 38, 0.14);
-  color: var(--fecit-yellow);
-  border: 1px solid rgba(255, 183, 38, 0.42);
+  background: #FFF3CD;
+  color: #854d0e;
+  border: 1px solid var(--fecit-gold);
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 800;
   padding: 4px 12px;
   border-radius: 999px;
 }
 
 .hero-card h1 {
-  font-size: 1.85rem;
+  font-size: 1.9rem;
   line-height: 1.15;
-  background: linear-gradient(90deg, #ffffff, var(--fecit-yellow), var(--fecit-gold));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--fecit-royal);
 }
 
 .hero-subtitle {
@@ -253,12 +255,15 @@ html, body {
   margin-top: 4px;
 }
 
-/* Boss Panel */
+/* Boss Panel (Arena em Azul-marinho FECIT para destacar o Monstro) */
 .boss-panel {
   padding: 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  background: linear-gradient(160deg, var(--fecit-navy) 0%, var(--fecit-ink) 100%);
+  border: 2px solid var(--fecit-gold);
+  color: #FFFFFF;
 }
 
 .boss-header {
@@ -368,12 +373,12 @@ html, body {
 
 .monster-speech {
   margin-top: 4px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  background: rgba(16, 32, 62, 0.85);
+  border: 1px solid rgba(255, 183, 38, 0.45);
   border-radius: 999px;
   padding: 4px 12px;
   font-size: 0.8rem;
-  color: #cbd5e1;
+  color: #FFFFFF;
   text-align: center;
   max-width: 100%;
 }
@@ -490,7 +495,7 @@ html, body {
 .sentence-text {
   font-size: 1.12rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--fecit-ink);
 }
 
 .speak-btn {
@@ -498,8 +503,8 @@ html, body {
   min-height: 44px;
   border-radius: 10px;
   border: 1px solid var(--border-subtle);
-  background: rgba(56, 189, 248, 0.14);
-  color: var(--accent);
+  background: #EEF2FF;
+  color: var(--fecit-royal);
   font-size: 1.15rem;
   cursor: pointer;
   flex-shrink: 0;
@@ -550,13 +555,13 @@ html, body {
 .option-btn.correct {
   border-color: var(--success);
   background: var(--success-bg);
-  color: #dcfce7;
+  color: #14532d;
 }
 
 .option-btn.wrong {
   border-color: var(--danger);
   background: var(--danger-bg);
-  color: #fee2e2;
+  color: #7f1d1d;
 }
 
 .option-btn.shield-btn {
@@ -570,8 +575,8 @@ html, body {
 /* Word Builder (Quest 3) */
 .builder-answer-zone {
   min-height: 60px;
-  background: var(--bg-deep);
-  border: 2px dashed rgba(56, 189, 248, 0.35);
+  background: #F8FAFC;
+  border: 2px dashed var(--fecit-royal);
   border-radius: var(--radius-md);
   padding: 10px;
   display: flex;
@@ -609,8 +614,9 @@ html, body {
 }
 
 .word-chip.selected {
-  background: rgba(56, 189, 248, 0.2);
-  border-color: var(--accent);
+  background: #EEF2FF;
+  border-color: var(--fecit-royal);
+  color: var(--fecit-royal);
 }
 
 .word-chip.used {
@@ -673,7 +679,7 @@ html, body {
 
 #feedback-text {
   font-size: 0.92rem;
-  color: #e2e8f0;
+  color: var(--fecit-ink);
 }
 
 /* Result Screen */
@@ -746,12 +752,12 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  color: #cbd5e1;
+  color: var(--text-muted);
 }
 
 code {
-  background: rgba(56, 189, 248, 0.14);
-  color: #7dd3fc;
+  background: rgba(46, 49, 146, 0.1);
+  color: var(--fecit-royal);
   padding: 1px 5px;
   border-radius: 5px;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -827,7 +833,7 @@ code {
 
 .help-example {
   margin-top: 5px;
-  color: #e2e8f0;
+  color: var(--fecit-ink);
 }
 
 /* Tutorial Screen & Cards */
@@ -874,7 +880,8 @@ code {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  background: rgba(15, 23, 42, 0.55);
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
   padding: 8px 10px;
   border-radius: 8px;
 }
@@ -886,7 +893,7 @@ code {
 }
 
 .tut-compare-col {
-  background: rgba(15, 23, 42, 0.6);
+  background: var(--fecit-soft);
   border: 1px solid var(--border-subtle);
   border-radius: 10px;
   padding: 10px;
@@ -894,8 +901,8 @@ code {
 }
 
 .tut-compare-col.highlight {
-  border-color: rgba(255, 183, 38, 0.55);
-  background: rgba(255, 183, 38, 0.14);
+  border-color: var(--fecit-gold);
+  background: #FFF3CD;
 }
 
 .tut-mini-check {
@@ -927,14 +934,14 @@ code {
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 8px;
-  background: var(--bg-deep);
-  border: 1px solid rgba(168, 85, 247, 0.4);
+  background: var(--fecit-navy);
+  border: 2px solid var(--fecit-gold);
   border-radius: var(--radius-md);
   padding: 10px;
 }
 
 .spinner-slot {
-  background: var(--bg-surface);
+  background: #FFFFFF;
   border: 1px solid var(--border-subtle);
   border-radius: 10px;
   padding: 8px 6px;
@@ -952,7 +959,7 @@ code {
 .spinner-slot strong {
   display: block;
   font-size: 0.96rem;
-  color: #e9d5ff;
+  color: var(--fecit-royal);
   margin-top: 2px;
 }
 
@@ -968,7 +975,8 @@ code {
 
 .spinner-plus {
   font-weight: 900;
-  color: var(--accent);
+  font-size: 1.1rem;
+  color: var(--fecit-yellow);
 }
 
 /* Quest 2: Baú do Tesouro vs Lixeira */
@@ -992,7 +1000,7 @@ code {
 }
 
 .sprite-card {
-  background: rgba(15, 23, 42, 0.65);
+  background: var(--fecit-soft);
   border: 1px solid var(--border-subtle);
   border-radius: 10px;
   padding: 8px;
@@ -1006,16 +1014,16 @@ code {
 .sprite-placeholder {
   width: 100%;
   min-height: 62px;
-  border: 1.5px dashed rgba(255, 183, 38, 0.5);
+  border: 1.5px dashed var(--fecit-royal);
   border-radius: 8px;
-  background: rgba(255, 183, 38, 0.07);
+  background: #FFFFFF;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 6px 4px;
   font-size: 0.7rem;
-  color: var(--fecit-yellow);
+  color: var(--fecit-navy);
   line-height: 1.25;
 }
 
@@ -1031,7 +1039,7 @@ code {
 }
 
 .sprite-verb-label span {
-  color: var(--fecit-yellow);
+  color: var(--fecit-royal);
 }
 
 .pronoun-table {
@@ -1041,7 +1049,7 @@ code {
 }
 
 .pronoun-row {
-  background: rgba(15, 23, 42, 0.6);
+  background: var(--fecit-soft);
   border: 1px solid var(--border-subtle);
   border-radius: 8px;
   padding: 7px 10px;
@@ -1052,8 +1060,8 @@ code {
 }
 
 .pronoun-row.accent {
-  border-color: rgba(255, 183, 38, 0.6);
-  background: rgba(255, 183, 38, 0.16);
+  border-color: var(--fecit-gold);
+  background: #FFF3CD;
 }
 
 /* Lapidação: Combo, Banner Golpe Extra, Feedback Speak e Responsividade 360px */
@@ -1087,25 +1095,25 @@ code {
 }
 
 .extra-banner {
-  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(255, 183, 38, 0.18));
-  border: 1px solid rgba(255, 183, 38, 0.55);
+  background: #FFF3CD;
+  border: 1.5px solid var(--fecit-gold);
   border-radius: var(--radius-md);
   padding: 10px 12px;
   font-size: 0.86rem;
-  color: #fef3c7;
+  color: var(--fecit-ink);
 }
 
 .extra-banner strong {
   display: block;
-  color: var(--fecit-yellow);
+  color: #9a3412;
   margin-bottom: 2px;
 }
 
 .q2-step-badge {
   display: inline-block;
-  background: rgba(34, 197, 94, 0.18);
-  color: #bbf7d0;
-  border: 1px solid rgba(34, 197, 94, 0.45);
+  background: #dcfce7;
+  color: #14532d;
+  border: 1px solid var(--success);
   font-size: 0.76rem;
   font-weight: 700;
   padding: 3px 9px;
@@ -1155,9 +1163,9 @@ code {
   min-height: 46px;
   padding: 10px 14px;
   border-radius: 12px;
-  border: 1px dashed rgba(255, 183, 38, 0.55);
-  background: rgba(255, 183, 38, 0.1);
-  color: var(--fecit-yellow);
+  border: 1.5px dashed var(--fecit-royal);
+  background: #EEF2FF;
+  color: var(--fecit-royal);
   font-size: 0.92rem;
   font-weight: 700;
   cursor: pointer;
@@ -1172,7 +1180,7 @@ code {
   border-style: solid;
   border-color: var(--success);
   background: var(--success-bg);
-  color: #dcfce7;
+  color: #14532d;
 }
 
 .install-hint {
