@@ -1195,18 +1195,13 @@ code {
 }
 
 .arena-visual.ff-arena {
-  min-height: 152px;
-  padding: 8px 10px;
+  min-height: 196px;
+  padding: 18px 10px 8px;
+  justify-content: flex-end;
   background:
-    linear-gradient(180deg, rgba(16, 32, 62, 0.25) 0%, rgba(16, 32, 62, 0.65) 100%),
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.04) 0px,
-      rgba(255, 255, 255, 0.04) 24px,
-      transparent 24px,
-      transparent 48px
-    );
-  border: 1px solid rgba(255, 183, 38, 0.35);
+    linear-gradient(180deg, rgba(16, 32, 62, 0.12) 0%, rgba(16, 32, 62, 0.35) 100%),
+    url("../assets/sprites/Arena.png") center center / cover no-repeat;
+  border: 1.5px solid var(--fecit-gold);
 }
 
 .ff-combatants {
@@ -1214,7 +1209,7 @@ code {
   width: 100%;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  align-items: center;
+  align-items: end;
   justify-items: center;
   gap: 6px;
 }
