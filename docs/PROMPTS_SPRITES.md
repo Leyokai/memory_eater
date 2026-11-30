@@ -187,3 +187,13 @@ Wide 16:9 horizontal 2D game sprite sheet in HD 16-bit JRPG pixel art (Final Fan
 3) Pose 3 (right): Hit/guard recoil stepping back to the left, raising weapons defensively with a small orange-red impact flash.
 Isolated on a completely flat, solid pure white (#FFFFFF) background. No floor shadows, no scenery, no text, no numbers.
 ```
+
+### Sprite Sheet 3 — 4 Ícones de Interface (Slide 15 + Quests em 1 linha)
+```text
+Wide 16:9 horizontal 2D game UI sprite sheet in HD 16-bit JRPG pixel art (Final Fantasy VI Pixel Remaster style), crisp sharp pixel clusters, uniform dark-navy outline (#10203E), no anti-aliasing blur. Show 4 distinct RPG UI item icons arranged in a single horizontal row from left to right, evenly spaced with generous empty white space between each icon, NO grid lines, NO boxes, NO text or labels:
+1) Icon 1 (far left): An ornate mahogany-wood and gleaming warm-gold (#FFB726) RPG treasure chest slightly propped open, emitting bright golden-yellow (#FFCB00) pixel light rays and four-point sparkles from inside.
+2) Icon 2: A stylized royal-blue (#2E3192) and silver metal rubbish bin with a tilted lid on top and two crumpled white paper balls peeking out from the rim.
+3) Icon 3: A glowing coiled magical lasso rope made of bright golden (#FFCB00) and electric-cyan (#38BDF8) pixel energy, surrounded by small floating diamond pixel sparks.
+4) Icon 4 (far right): A compact classroom whiteboard with a deep navy (#1B3870) and gold (#FFB726) frame, marker tray at the bottom, and abstract wavy colored lines on the white surface (strictly unreadable abstract lines, zero real letters or words).
+Isolated on a completely flat, solid pure white (#FFFFFF) background. No floor shadows, no scenery, no text, no letters, no numbers.
+```

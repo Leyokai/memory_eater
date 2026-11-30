@@ -1325,3 +1325,27 @@ code {
   width: 124px;
   height: 118px;
 }
+
+/* Ícones de UI em Pixel Art HD */
+.ui-icon-sm {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+
+.qp-sprite-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+
+.q2-sprite-icon {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}

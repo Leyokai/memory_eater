@@ -522,11 +522,11 @@
       </div>
       <div class="options-grid two-col" id="q2-judge">
         <button class="option-btn shield-btn chest-btn" type="button" data-judge="true">
-          <span>🧰</span>
+          <img class="q2-sprite-icon" src="assets/sprites/ui/chest-treasure.png" alt="">
           <span>Baú (Certa)</span>
         </button>
         <button class="option-btn shield-btn bin-btn" type="button" data-judge="false">
-          <span>🗑️</span>
+          <img class="q2-sprite-icon" src="assets/sprites/ui/rubbish-bin.png" alt="">
           <span>Lixeira (Erro)</span>
         </button>
       </div>
