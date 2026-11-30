@@ -1,172 +1,164 @@
-# ✨ Prompts para Criação das Sprites — *The Memory Eater*
+# 🎮 Prompts Profissionais (Pixel Art HD • Gemini) — *The Memory Eater*
 
-Guia de prompts prontos para gerar todas as sprites listadas em [`LISTA_DE_SPRITES.md`](LISTA_DE_SPRITES.md) com **estilo visual uniforme** (JRPG 2D / Cartoon limpo, inspirado em *Final Fantasy* e nas cores da **V FECIT 2026**).
-
-> **Dica de uso:** Todos os prompts abaixo já estão em **inglês** (o que gera resultados mais consistentes na maioria das ferramentas de imagem). Ao gerar, peça **fundo transparente** ou fundo branco/verde sólido para recortar depois, **sem nenhum texto dentro da imagem**.
+Guia de prompts de alta precisão otimizados para o **Gemini** no estilo **Pixel Art HD 16-bit JRPG** (inspirado em *Final Fantasy VI Pixel Remaster* / *Chrono Trigger*) e na paleta oficial da **V FECIT 2026**.
 
 ---
 
-## 🎨 Prefixo de Estilo Padrão (para manter todas iguais)
-*(Já embutido em cada prompt abaixo, mas você pode ajustar se escolher outro estilo, como Pixel Art 16-bit):*
-- Estilo: `2D JRPG game sprite, clean bold outlines, vibrant cel-shaded cartoon style, Final Fantasy inspired, isolated on plain transparent background, centered, no text, no watermark`
+## 🧠 Como usar no Gemini para ter 100% de consistência
+1. **Gere primeiro a pose base de cada grupo** (`memory-eater-idle.png`, `hero-idle.png`, `verb-run.png`).
+2. **Anexe a imagem aprovada no chat do Gemini** ao gerar as poses seguintes do mesmo personagem, escrevendo antes do prompt:  
+   `Using the exact same character design, pixel density, and color palette from the attached image, generate the following sprite:`
+3. **Fundo limpo para recorte:** Todos os prompts pedem fundo **branco sólido (`#FFFFFF`) sem sombra no chão** (evita o quadriculado falso e facilita remover o fundo em 1 clique no Remove.bg / Photopea / Canva).
+4. **Sem texto:** Todos os prompts proíbem texto/letras/números dentro da arte.
 
 ---
 
 ## 1. Boss Principal — *The Memory Eater* (5 sprites)
-> **Importante:** Todos os sprites do monstro devem estar **olhando para a ESQUERDA** (lado direito da arena *Final Fantasy*). Salvar em `assets/sprites/boss/`.
+> **Direção obrigatória:** Olhando para a **ESQUERDA** (lado direito da arena *Final Fantasy*). Salvar em `assets/sprites/boss/`.
 
-### 1.1 `memory-eater-idle.png`
+### 1.1 `memory-eater-idle.png` *(Gere esta primeiro como referência do Boss)*
 ```text
-2D JRPG game sprite, clean bold outlines, vibrant cel-shaded cartoon style, isolated on plain transparent background, centered, no text. A cute yet mischievous round purple-indigo monster with one big central eye, two small glowing cyan antennae horns on top, wide toothy grin, short arms and legs, facing LEFT, holding a small glowing golden memory orb in one hand.
+HD 16-bit JRPG pixel art boss sprite in the style of Final Fantasy VI Pixel Remaster, crisp sharp pixel clusters with a clean 1px dark-navy pixel outline (#10203E), no anti-aliasing blur. Strict 3/4 side-view facing LEFT, full body centered with generous empty margin on all four sides. Subject: a mischievous round purple-indigo slime-like monster (#4338CA to #818CF8 shading) with one huge expressive white central eye and deep indigo pupil looking left, two short curved antennae horns on top tipped with glowing cyan orbs (#38BDF8), a wide crescent mouth showing two sharp white fangs, short stubby arms and legs. In its raised left hand it holds a floating glowing golden memory orb (#FFB726). Clean two-tone pixel cel-shading with crisp rim highlights. Isolated on a completely flat, solid pure white (#FFFFFF) background. Strictly no floor shadow, no scenery, no text, no letters, no numbers, no 3D render.
 ```
 
-### 1.2 `memory-eater-snared.png`
+### 1.2 `memory-eater-snared.png` *(Quest 1 — Preso no Laço)*
 ```text
-2D JRPG game sprite, clean bold outlines, vibrant cel-shaded cartoon style, isolated on plain transparent background, centered, no text. The same cute round purple-indigo one-eyed monster with two small cyan antennae horns, facing LEFT, wrapped tightly in glowing golden and sky-blue magical energy ropes, surprised wide eye expression, struggling to move.
+HD 16-bit JRPG pixel art boss sprite in the style of Final Fantasy VI Pixel Remaster, crisp sharp pixel clusters with dark-navy pixel outline (#10203E), no blur. Strict 3/4 side-view facing LEFT, full body centered with generous margin. Same round purple-indigo one-eyed monster with two cyan-tipped antennae horns and two-fang mouth, now tightly bound around its torso and arms by glowing golden (#FFCB00) and electric-cyan (#38BDF8) magical energy ropes with small pixel rune sparks. Its single eye is wide open in panic and sweat drops appear beside its head as it struggles. Isolated on a completely flat, solid pure white (#FFFFFF) background. No floor shadow, no scenery, no text, no letters, no 3D render.
 ```
 
-### 1.3 `memory-eater-attacking.png`
+### 1.3 `memory-eater-attacking.png` *(Quest 2 / Golpe Extra / Erro)*
 ```text
-2D JRPG game sprite, clean bold outlines, vibrant cel-shaded cartoon style, isolated on plain transparent background, centered, no text. The same round purple-indigo one-eyed monster with two small cyan antennae horns, facing LEFT, angry furrowed brow over its single eye, mouth wide open roaring, surrounded by a fiery red-orange attack aura, lunging forward to the left.
+HD 16-bit JRPG pixel art boss sprite in the style of Final Fantasy VI Pixel Remaster, crisp sharp pixel clusters with dark-navy pixel outline (#10203E), no blur. Strict 3/4 side-view facing LEFT, full body centered with generous margin. Same round purple-indigo one-eyed monster with two cyan-tipped antennae horns, now in an aggressive attack lunge leaning forward to the LEFT: angry slanted eyebrow over its glowing crimson-tinted eye, mouth wide open roaring with fangs bared, surrounded by jagged fiery orange-red pixel energy aura (#EF4444 and #FFB726). Isolated on a completely flat, solid pure white (#FFFFFF) background. No floor shadow, no scenery, no text, no letters, no 3D render.
 ```
 
-### 1.4 `memory-eater-hit.png`
+### 1.4 `memory-eater-hit.png` *(Ao levar dano)*
 ```text
-2D JRPG game sprite, clean bold outlines, vibrant cel-shaded cartoon style, isolated on plain transparent background, centered, no text. The same round purple-indigo one-eyed monster with two small cyan antennae horns, facing LEFT, recoiling backward in shock, single eye squeezed shut in pain with small cartoon impact stars around its head.
+HD 16-bit JRPG pixel art boss sprite in the style of Final Fantasy VI Pixel Remaster, crisp sharp pixel clusters with dark-navy pixel outline (#10203E), no blur. Strict 3/4 side-view facing LEFT, full body centered with generous margin. Same round purple-indigo one-eyed monster with two cyan-tipped antennae horns, now recoiling backward to the right in shock from an impact: single eye tightly squeezed shut in a ">" shape, wincing mouth, three small bright yellow pixel impact stars bursting near its left side. Isolated on a completely flat, solid pure white (#FFFFFF) background. No floor shadow, no scenery, no text, no letters, no 3D render.
 ```
 
-### 1.5 `memory-eater-defeated.png`
+### 1.5 `memory-eater-defeated.png` *(Tela de Vitória)*
 ```text
-2D JRPG game sprite, clean bold outlines, vibrant cel-shaded cartoon style, isolated on plain transparent background, centered, no text. The same round purple-indigo one-eyed monster with two small cyan antennae horns, collapsed on the ground exhausted and defeated, dizzy X-shaped pupil in its single eye, dimmed colors, small spiral stars above head.
+HD 16-bit JRPG pixel art boss sprite in the style of Final Fantasy VI Pixel Remaster, crisp sharp pixel clusters with dark-navy pixel outline (#10203E), no blur. Strict 3/4 side-view facing LEFT, centered with generous margin. Same round purple-indigo one-eyed monster with two cyan-tipped antennae horns, now collapsed flat on the ground exhausted and defeated: dimmed desaturated purple colors, dizzy X-shaped pixel pupil inside its single eye, tongue slightly out, two tiny pixel dizzy stars floating above its head. Isolated on a completely flat, solid pure white (#FFFFFF) background. No floor shadow, no scenery, no text, no letters, no 3D render.
 ```
 
 ---
 
 ## 2. Heróis Guardiões — Lado Esquerdo da Arena (3 sprites)
-> **Importante:** Todos os sprites dos heróis devem estar **olhando para a DIREITA** (em direção ao monstro). Salvar em `assets/sprites/hero/`.
+> **Direção obrigatória:** Olhando para a **DIREITA** (em direção ao monstro). Salvar em `assets/sprites/hero/`.
 
-### 2.1 `hero-idle.png`
+### 2.1 `hero-idle.png` *(Gere esta primeiro como referência dos Heróis)*
 ```text
-2D JRPG game sprite, clean bold outlines, vibrant cel-shaded cartoon style, Final Fantasy inspired, isolated on plain transparent background, centered, no text. Two cute chibi student heroes standing in staggered RPG battle formation facing RIGHT: a young warrior in royal blue and gold armor holding a glowing golden quill-sword, and a small black-mage style scholar in a pointed gold hat holding a glowing blue crystal staff.
+HD 16-bit JRPG pixel art character party sprite in the style of Final Fantasy VI Pixel Remaster, crisp sharp pixel clusters with dark-navy pixel outline (#10203E), no anti-aliasing blur. Strict 3/4 side-view facing RIGHT, full-body characters centered with generous empty margin on all sides. Two classic chibi JRPG student heroes standing in staggered diagonal battle formation facing RIGHT: in the back-top position, a young knight-scholar wearing deep navy (#1B3870) and royal blue (#2E3192) armor with warm gold (#FFB726) shoulder trim, holding a shining golden quill-sword; in the front-bottom position, a classic black-mage style student wearing a tall pointed golden-yellow wizard hat (#FFCB00), glowing yellow eyes in shadow, royal blue cloak, holding a wooden staff topped with a glowing cyan crystal. Isolated on a completely flat, solid pure white (#FFFFFF) background. Strictly no floor shadow, no scenery, no text, no letters, no 3D render.
 ```
 
-### 2.2 `hero-attack.png`
+### 2.2 `hero-attack.png` *(Quando o jogador acerta)*
 ```text
-2D JRPG game sprite, clean bold outlines, vibrant cel-shaded cartoon style, Final Fantasy inspired, isolated on plain transparent background, centered, no text. The same two cute chibi student heroes in royal blue and gold outfits facing RIGHT, lunging forward in an active battle attack pose, golden quill-sword swinging forward and crystal staff shooting bright golden-blue magic sparks to the right.
+HD 16-bit JRPG pixel art character party sprite in the style of Final Fantasy VI Pixel Remaster, crisp sharp pixel clusters with dark-navy pixel outline (#10203E), no blur. Strict 3/4 side-view facing RIGHT, full-body centered with generous margin. The exact same two chibi student heroes (navy-and-gold knight-scholar and golden-hat black-mage scholar) lunging forward to the RIGHT in a synchronized battle attack pose: the knight swings the golden quill-sword forward with a bright yellow pixel slash arc, while the mage thrusts the crystal staff forward shooting crisp cyan-and-gold magic pixel sparks to the right. Isolated on a completely flat, solid pure white (#FFFFFF) background. No floor shadow, no scenery, no text, no letters, no 3D render.
 ```
 
-### 2.3 `hero-hit.png`
+### 2.3 `hero-hit.png` *(Quando o jogador erra)*
 ```text
-2D JRPG game sprite, clean bold outlines, vibrant cel-shaded cartoon style, Final Fantasy inspired, isolated on plain transparent background, centered, no text. The same two cute chibi student heroes in royal blue and gold outfits facing RIGHT, stepping backward in a defensive recoil pose, holding arms up to block an attack with a small impact flash.
-```
-
----
-
-## 3. Tutorial — As 10 Ações dos Slides 7, 8 e 9 (10 sprites)
-> Salvar em `assets/sprites/verbs/`. Todos com o mesmo personagem estudantil ou estilo uniforme, **sem texto na imagem**.
-
-### Grupo A — Slide 7 (`+es`): `fix`, `go`, `wish`, `buzz`
-
-#### 3.1 `verb-fix.png` (`fix → fixes`)
-```text
-2D game icon sprite, clean bold outlines, vibrant cel-shaded cartoon style, isolated on plain transparent background, centered, no text. A cute cartoon student in a royal blue and gold outfit happily fixing a dripping water tap using a shiny silver wrench, small water droplets.
-```
-
-#### 3.2 `verb-go.png` (`go → goes`)
-```text
-2D game icon sprite, clean bold outlines, vibrant cel-shaded cartoon style, isolated on plain transparent background, centered, no text. A cute cartoon student in a royal blue and gold outfit wearing a backpack, walking energetically toward a small school building in the background, cheerful expression.
-```
-
-#### 3.3 `verb-wish.png` (`wish → wishes`)
-```text
-2D game icon sprite, clean bold outlines, vibrant cel-shaded cartoon style, isolated on plain transparent background, centered, no text. A cute cartoon student in a royal blue and gold outfit with hands clasped together making a wish, looking up happily at a bright golden shooting star.
-```
-
-#### 3.4 `verb-buzz.png` (`buzz → buzzes`)
-```text
-2D game icon sprite, clean bold outlines, vibrant cel-shaded cartoon style, isolated on plain transparent background, centered, no text. A cute cheerful yellow and black cartoon honeybee flying with translucent wings and curved motion lines showing buzzing flight.
-```
-
-### Grupo B — Slide 8 (`-ies`): `carry`, `cry`, `tidy`
-
-#### 3.5 `verb-carry.png` (`carry → carries`)
-```text
-2D game icon sprite, clean bold outlines, vibrant cel-shaded cartoon style, isolated on plain transparent background, centered, no text. A cute cartoon student in a royal blue and gold outfit carrying a tall stack of colorful school books in both arms, determined cute expression.
-```
-
-#### 3.6 `verb-cry.png` (`cry → cries`)
-```text
-2D game icon sprite, clean bold outlines, vibrant cel-shaded cartoon style, isolated on plain transparent background, centered, no text. A cute cartoon character sitting and crying with big expressive cartoon tears streaming down, sympathetic cute style.
-```
-
-#### 3.7 `verb-tidy.png` (`tidy → tidies`)
-```text
-2D game icon sprite, clean bold outlines, vibrant cel-shaded cartoon style, isolated on plain transparent background, centered, no text. A cute cartoon student in a royal blue and gold outfit tidying up a bedroom, neatly placing toys and books onto a shelf with sparkle effects.
-```
-
-### Grupo C — Slide 9 (`+s`): `say`, `play`, `buy`
-
-#### 3.8 `verb-say.png` (`say → says`)
-```text
-2D game icon sprite, clean bold outlines, vibrant cel-shaded cartoon style, isolated on plain transparent background, centered, no text. A cute cartoon student in a royal blue and gold outfit waving hello with one hand and an empty white speech bubble next to them, friendly smile.
-```
-
-#### 3.9 `verb-play.png` (`play → plays`)
-```text
-2D game icon sprite, clean bold outlines, vibrant cel-shaded cartoon style, isolated on plain transparent background, centered, no text. A cute cartoon student in a royal blue and gold outfit happily kicking a classic black-and-white soccer ball in mid-action.
-```
-
-#### 3.10 `verb-buy.png` (`buy → buys`)
-```text
-2D game icon sprite, clean bold outlines, vibrant cel-shaded cartoon style, isolated on plain transparent background, centered, no text. A cute cartoon student in a royal blue and gold outfit holding a shopping bag with fresh apples and handing over a golden coin at a market stall.
+HD 16-bit JRPG pixel art character party sprite in the style of Final Fantasy VI Pixel Remaster, crisp sharp pixel clusters with dark-navy pixel outline (#10203E), no blur. Strict 3/4 side-view facing RIGHT, full-body centered with generous margin. The exact same two chibi student heroes (navy-and-gold knight-scholar and golden-hat black-mage scholar) stepping backward to the left in a defensive guard pose, raising their arms and weapons to block an incoming strike, with a small crisp orange-red pixel impact flash in front of them. Isolated on a completely flat, solid pure white (#FFFFFF) background. No floor shadow, no scenery, no text, no letters, no 3D render.
 ```
 
 ---
 
-## 4. Tutorial — 4 Verbos Extras dos Slides 4–6 (Opcionais)
+## 3. Tutorial — As 14 Sprites de Verbos (Slides 4 a 9)
+> **DNA Fixo do Estudante (repetido em todos os verbos humanos):**  
+> 12-year-old chibi student (2.5-head proportions), messy dark-brown hair, bright expressive eyes, wearing a deep navy (`#1B3870`) school jacket with warm gold (`#FFB726`) collar and stripes, blue jeans, white sneakers.  
 > Salvar em `assets/sprites/verbs/`.
 
-#### 4.1 `verb-sing.png` (`sing → sings`)
+### 3.1 `verb-run.png` *(Slide 4/6 — Gere esta primeiro como referência do Estudante)*
 ```text
-2D game icon sprite, clean bold outlines, vibrant cel-shaded cartoon style, isolated on plain transparent background, centered, no text. A cute cartoon student in a royal blue and gold outfit singing joyfully into a microphone with floating colorful musical notes.
+HD 16-bit JRPG pixel art icon sprite, crisp sharp pixel clusters with dark-navy outline (#10203E), no blur. Full-body 3/4 side view, centered with generous margin. Consistent character: 12-year-old chibi student (2.5-head proportions) with messy dark-brown hair, bright eyes, wearing a deep navy (#1B3870) school jacket with warm gold (#FFB726) trim, blue jeans, and white sneakers. Dynamic action pose: sprinting fast to the right with knees high, arms pumping, cheerful focused smile, three crisp white-gold pixel speed lines trailing behind. Isolated on a completely flat, solid pure white (#FFFFFF) background. No floor shadow, no scenery, no text, no letters, no 3D render.
 ```
 
-#### 4.2 `verb-run.png` (`run → runs`)
+### 3.2 `verb-sing.png` *(Slide 5/6)*
 ```text
-2D game icon sprite, clean bold outlines, vibrant cel-shaded cartoon style, isolated on plain transparent background, centered, no text. A cute cartoon student in a royal blue and gold outfit sprinting fast to the right with dynamic speed lines behind them.
+HD 16-bit JRPG pixel art icon sprite, crisp sharp pixel clusters with dark-navy outline (#10203E), no blur. Full-body front-3/4 view, centered with generous margin. Same 12-year-old chibi student in deep navy (#1B3870) and gold (#FFB726) school jacket, jeans, and white sneakers. Action pose: standing joyfully with eyes closed in a happy smile, holding a silver retro pixel microphone near mouth with one hand and gesturing with the other, three colorful floating pixel musical notes (#FFB726 and #38BDF8) around the head. Isolated on pure solid white (#FFFFFF) background. No floor shadow, no scenery, no text, no letters.
 ```
 
-#### 4.3 `verb-laugh.png` (`laugh → laughs`)
+### 3.3 `verb-laugh.png` *(Slide 6)*
 ```text
-2D game icon sprite, clean bold outlines, vibrant cel-shaded cartoon style, isolated on plain transparent background, centered, no text. A cute cartoon student in a royal blue and gold outfit laughing heartily with closed happy eyes and hand on belly.
+HD 16-bit JRPG pixel art icon sprite, crisp sharp pixel clusters with dark-navy outline (#10203E), no blur. Full-body front-3/4 view, centered with generous margin. Same 12-year-old chibi student in deep navy (#1B3870) and gold (#FFB726) school jacket, jeans, and white sneakers. Action pose: laughing heartily with head tilted slightly back, happy closed curved eyes, wide open laughing mouth, one hand holding belly and small comic joy sparkles beside head. Isolated on pure solid white (#FFFFFF) background. No floor shadow, no scenery, no text, no letters.
 ```
 
-#### 4.4 `verb-jump.png` (`jump → jumps`)
+### 3.4 `verb-jump.png` *(Slide 6)*
 ```text
-2D game icon sprite, clean bold outlines, vibrant cel-shaded cartoon style, isolated on plain transparent background, centered, no text. A cute cartoon student in a royal blue and gold outfit jumping high into the air with arms raised happily, shadow below.
+HD 16-bit JRPG pixel art icon sprite, crisp sharp pixel clusters with dark-navy outline (#10203E), no blur. Full-body front-3/4 view, centered with generous margin. Same 12-year-old chibi student in deep navy (#1B3870) and gold (#FFB726) school jacket, jeans, and white sneakers. Action pose: leaping high in mid-air with both arms raised in victory, legs bent dynamically, excited grin, small upward curved pixel motion lines below the sneakers. Isolated on pure solid white (#FFFFFF) background. No floor shadow, no scenery, no text, no letters.
+```
+
+### 3.5 `verb-fix.png` *(Slide 7 — `+es`)*
+```text
+HD 16-bit JRPG pixel art icon sprite, crisp sharp pixel clusters with dark-navy outline (#10203E), no blur. Full-body front-3/4 view, centered with generous margin. Same 12-year-old chibi student in deep navy (#1B3870) and gold (#FFB726) school jacket, jeans, and white sneakers. Action pose: leaning forward with a focused smile, gripping an oversized silver pixel wrench clamped onto a small brass water faucet pipe, two crisp light-blue pixel water droplets splashing. Isolated on pure solid white (#FFFFFF) background. No floor shadow, no scenery, no text, no letters.
+```
+
+### 3.6 `verb-go.png` *(Slide 7 — `+es`)*
+```text
+HD 16-bit JRPG pixel art icon sprite, crisp sharp pixel clusters with dark-navy outline (#10203E), no blur. Full-body 3/4 side view, centered with generous margin. Same 12-year-old chibi student in deep navy (#1B3870) and gold (#FFB726) school jacket, jeans, and white sneakers, now wearing a royal blue (#2E3192) backpack. Action pose: striding energetically to the right toward a small golden pixel arrow/gate icon ahead, cheerful expression. Isolated on pure solid white (#FFFFFF) background. No floor shadow, no scenery, no text, no letters.
+```
+
+### 3.7 `verb-wish.png` *(Slide 7 — `+es`)*
+```text
+HD 16-bit JRPG pixel art icon sprite, crisp sharp pixel clusters with dark-navy outline (#10203E), no blur. Full-body front-3/4 view, centered with generous margin. Same 12-year-old chibi student in deep navy (#1B3870) and gold (#FFB726) school jacket, jeans, and white sneakers. Action pose: standing with hands clasped together in front of chest, looking up hopefully with sparkling eyes at a bright golden pixel shooting star (#FFCB00) arcing in the upper right corner. Isolated on pure solid white (#FFFFFF) background. No floor shadow, no scenery, no text, no letters.
+```
+
+### 3.8 `verb-buzz.png` *(Slide 7 — `+es`)*
+```text
+HD 16-bit JRPG pixel art icon sprite, crisp sharp pixel clusters with dark-navy outline (#10203E), no blur. Centered with generous margin. Subject: a cute oversized chibi honeybee in bright golden yellow (#FFCB00) and dark navy-black stripes, big glossy friendly eyes, two semi-transparent sky-blue pixel wings fluttering rapidly, with crisp curved pixel flight-trail loops behind it. Isolated on pure solid white (#FFFFFF) background. No floor shadow, no scenery, no text, no letters.
+```
+
+### 3.9 `verb-carry.png` *(Slide 8 — Consoante + `y` → `-ies`)*
+```text
+HD 16-bit JRPG pixel art icon sprite, crisp sharp pixel clusters with dark-navy outline (#10203E), no blur. Full-body front-3/4 view, centered with generous margin. Same 12-year-old chibi student in deep navy (#1B3870) and gold (#FFB726) school jacket, jeans, and white sneakers. Action pose: leaning slightly back while balancing and carrying a tall stack of four colorful hardcover school books (royal blue, gold, red, green) in both arms, determined cute expression. Isolated on pure solid white (#FFFFFF) background. No floor shadow, no scenery, no text, no letters.
+```
+
+### 3.10 `verb-cry.png` *(Slide 8 — Consoante + `y` → `-ies`)*
+```text
+HD 16-bit JRPG pixel art icon sprite, crisp sharp pixel clusters with dark-navy outline (#10203E), no blur. Full-body front-3/4 view, centered with generous margin. Same 12-year-old chibi student in deep navy (#1B3870) and gold (#FFB726) school jacket, jeans, and white sneakers. Action pose: sitting on knees rubbing eyes with one hand, expressive sad cartoon face with two big stylized sky-blue pixel teardrops streaming down. Isolated on pure solid white (#FFFFFF) background. No floor shadow, no scenery, no text, no letters.
+```
+
+### 3.11 `verb-tidy.png` *(Slide 8 — Consoante + `y` → `-ies`)*
+```text
+HD 16-bit JRPG pixel art icon sprite, crisp sharp pixel clusters with dark-navy outline (#10203E), no blur. Full-body front-3/4 view, centered with generous margin. Same 12-year-old chibi student in deep navy (#1B3870) and gold (#FFB726) school jacket, jeans, and white sneakers. Action pose: neatly placing colorful folded books and a toy block onto a small wooden shelf with a happy smile and two bright golden pixel clean-sparkle icons. Isolated on pure solid white (#FFFFFF) background. No floor shadow, no scenery, no text, no letters.
+```
+
+### 3.12 `verb-say.png` *(Slide 9 — Vogal + `y` → `+s`)*
+```text
+HD 16-bit JRPG pixel art icon sprite, crisp sharp pixel clusters with dark-navy outline (#10203E), no blur. Full-body front-3/4 view, centered with generous margin. Same 12-year-old chibi student in deep navy (#1B3870) and gold (#FFB726) school jacket, jeans, and white sneakers. Action pose: smiling warmly and waving one hand in greeting while pointing toward an empty blank white pixel speech bubble (with dark-navy border, completely empty inside, no text or dots). Isolated on pure solid white (#FFFFFF) background. No floor shadow, no scenery, no text, no letters.
+```
+
+### 3.13 `verb-play.png` *(Slide 9 — Vogal + `y` → `+s`)*
+```text
+HD 16-bit JRPG pixel art icon sprite, crisp sharp pixel clusters with dark-navy outline (#10203E), no blur. Full-body 3/4 side view, centered with generous margin. Same 12-year-old chibi student in deep navy (#1B3870) and gold (#FFB726) school jacket, jeans, and white sneakers. Action pose: mid-stride kicking a classic black-and-white pixel soccer ball forward with dynamic leg swing, excited smile, crisp pixel motion arc. Isolated on pure solid white (#FFFFFF) background. No floor shadow, no scenery, no text, no letters.
+```
+
+### 3.14 `verb-buy.png` *(Slide 9 — Vogal + `y` → `+s`)*
+```text
+HD 16-bit JRPG pixel art icon sprite, crisp sharp pixel clusters with dark-navy outline (#10203E), no blur. Full-body front-3/4 view, centered with generous margin. Same 12-year-old chibi student in deep navy (#1B3870) and gold (#FFB726) school jacket, jeans, and white sneakers. Action pose: holding a brown paper grocery bag filled with bright red pixel apples in one arm and holding up a shiny oversized golden pixel coin (#FFCB00) in the other hand, happy smile. Isolated on pure solid white (#FFFFFF) background. No floor shadow, no scenery, no text, no letters.
 ```
 
 ---
 
-## 5. Interface e Mecânicas das Quests (4 sprites)
+## 4. Interface e Mecânicas das Quests (4 sprites)
 > Salvar em `assets/sprites/ui/`.
 
-#### 5.1 `chest-treasure.png` (Quest 2 — Frase Certa)
+### 4.1 `chest-treasure.png` *(Quest 2 — Botão Baú / Certa)*
 ```text
-2D JRPG game icon, clean bold outlines, vibrant cel-shaded cartoon style, isolated on plain transparent background, centered, no text. An ornate wooden and gold RPG treasure chest slightly open with bright golden light and sparkles glowing from inside.
+HD 16-bit JRPG pixel art UI item icon in the style of Final Fantasy VI Pixel Remaster, crisp sharp pixel clusters with dark-navy outline (#10203E), no blur. Isometric 3/4 view, centered with generous margin. An ornate mahogany-wood and gleaming warm-gold (#FFB726) RPG treasure chest slightly propped open, emitting bright golden-yellow (#FFCB00) pixel light rays and four-point sparkles from inside. Isolated on pure solid white (#FFFFFF) background. No floor shadow, no scenery, no text, no letters.
 ```
 
-#### 5.2 `rubbish-bin.png` (Quest 2 — Frase com Erro)
+### 4.2 `rubbish-bin.png` *(Quest 2 — Botão Lixeira / Erro)*
 ```text
-2D JRPG game icon, clean bold outlines, vibrant cel-shaded cartoon style, isolated on plain transparent background, centered, no text. A stylized cartoon metal/blue rubbish bin with a tilted lid and crumpled paper balls inside, clean game UI icon style.
+HD 16-bit JRPG pixel art UI item icon, crisp sharp pixel clusters with dark-navy outline (#10203E), no blur. Isometric 3/4 view, centered with generous margin. A stylized royal-blue (#2E3192) and silver metal trash bin with a tilted lid on top and two crumpled white paper balls peeking out from the rim, clean readable RPG icon silhouette. Isolated on pure solid white (#FFFFFF) background. No floor shadow, no scenery, no text, no letters.
 ```
 
-#### 5.3 `snare-spell.png` (Quest 1 — Feitiço de Laço)
+### 4.3 `snare-spell.png` *(Quest 1 — Ícone Feitiço de Laço)*
 ```text
-2D JRPG game icon, clean bold outlines, vibrant cel-shaded cartoon style, isolated on plain transparent background, centered, no text. A glowing golden and cyan coiled magical rope lasso surrounded by sparkling runes, RPG spell icon style.
+HD 16-bit JRPG pixel art spell icon, crisp sharp pixel clusters with dark-navy outline (#10203E), no blur. Centered with generous margin. A glowing coiled magical lasso rope made of bright golden (#FFCB00) and electric-cyan (#38BDF8) pixel energy, surrounded by small floating diamond pixel sparks. Isolated on pure solid white (#FFFFFF) background. No floor shadow, no scenery, no text, no letters.
 ```
 
-#### 5.4 `help-board.png` (Botão / Quest 3 — Quadro de Apoio)
+### 4.4 `help-board.png` *(Topo / Quest 3 — Quadro Help Board)*
 ```text
-2D JRPG game icon, clean bold outlines, vibrant cel-shaded cartoon style, isolated on plain transparent background, centered, no text. A small classroom whiteboard with a navy blue and gold frame and simple chalk/marker scribbles, clean game UI icon style.
+HD 16-bit JRPG pixel art UI icon, crisp sharp pixel clusters with dark-navy outline (#10203E), no blur. Front 3/4 view, centered with generous margin. A compact classroom whiteboard with a deep navy (#1B3870) and gold (#FFB726) wooden frame, a small colorful marker tray at the bottom, and abstract wavy colored chalk/marker lines on the white surface (strictly unreadable abstract lines, zero real letters or words). Isolated on pure solid white (#FFFFFF) background. No floor shadow, no scenery, no text, no letters.
 ```
