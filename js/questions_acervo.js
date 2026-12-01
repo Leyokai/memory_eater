@@ -134,7 +134,7 @@ window.MemoryQuestionsAcervo = (function () {
       difficulty: 1,
       spinnerPronoun: "Ada (She)",
       spinnerTopic: "Frequency (0%)",
-      prompt: "🎰 A roleta sorteou! Ela guarda segredo 0% do tempo:",
+      prompt: "🎰 A roleta sorteou! Ela conta seus segredos 0% do tempo:",
       sentence: "Ada ___ tells her secrets.",
       speak: "Ada never tells her secrets.",
       options: [
