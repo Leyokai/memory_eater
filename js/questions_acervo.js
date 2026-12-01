@@ -116,8 +116,8 @@ window.MemoryQuestionsAcervo = (function () {
       spinnerPronoun: "He",
       spinnerTopic: "Frequency (100%)",
       prompt: "🎰 A roleta sorteou! Ele treina TODOS os dias (100%):",
-      sentence: "Sir Arthur ___ trains in the morning.",
-      speak: "Sir Arthur always trains in the morning.",
+      sentence: "Arthur ___ trains in the morning.",
+      speak: "Arthur always trains in the morning.",
       options: [
         { text: "always", correct: true },
         { text: "never", correct: false },

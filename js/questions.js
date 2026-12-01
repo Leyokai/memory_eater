@@ -290,10 +290,10 @@ window.MemoryQuestions = (function () {
     {
       id: "q2_12",
       type: "q2",
-      sentence: "Aisha speaks English.",
-      speak: "Aisha speaks English.",
+      sentence: "Sofia speaks English.",
+      speak: "Sofia speaks English.",
       isCorrect: true,
-      explanation: "Tesouro! 'Aisha' (= She) recebe '-s' no verbo 'speak': Aisha speaks English."
+      explanation: "Tesouro! 'Sofia' (= She) recebe '-s' no verbo 'speak': Sofia speaks English."
     }
   ];
 
