@@ -119,13 +119,18 @@
   // ---------------------------------------------------------------------------
   // TUTORIAL INTERATIVO (Slides 3 a 9 do PPTX + Espaços para Sprites)
   // ---------------------------------------------------------------------------
-  function spriteCard(spriteName, baseVerb, thirdVerb, speakPhrase) {
+  function spriteCard(spriteName, baseVerb, thirdVerb, speakPhrase, customLabelHtml) {
+    const isPair = Array.isArray(spriteName);
+    const imgsHtml = (isPair ? spriteName : [spriteName])
+      .map((name) => `<img class="verb-sprite" src="assets/sprites/verbs/${name}" alt="${baseVerb} - ${thirdVerb}" />`)
+      .join("");
+    const labelHtml = customLabelHtml || `${baseVerb} → <span>${thirdVerb}</span>`;
     return `
       <div class="sprite-card">
-        <div class="verb-sprite-wrap">
-          <img class="verb-sprite" src="assets/sprites/verbs/${spriteName}" alt="${baseVerb} - ${thirdVerb}" />
+        <div class="verb-sprite-wrap${isPair ? " verb-sprite-pair" : ""}">
+          ${imgsHtml}
         </div>
-        <div class="sprite-verb-label">${baseVerb} → <span>${thirdVerb}</span></div>
+        <div class="sprite-verb-label">${labelHtml}</div>
         ${speakPhrase ? `<button class="speak-btn" type="button" data-say="${speakPhrase}" style="min-height:36px; min-width:36px; font-size:0.95rem;">🔊</button>` : ""}
       </div>
     `;
@@ -237,7 +242,7 @@
           <div class="pronoun-row accent" style="grid-column: 1 / -1;"><span>He / She / It</span><strong>sings (+s)</strong></div>
         </div>
         <div class="sprite-grid" style="grid-template-columns: 1fr;">
-          ${spriteCard("verb-sing.png", "sing", "sings", "He sings loudly.")}
+          ${spriteCard("verb-mage-sing.png", "sing", "sings", "She sings loudly.")}
         </div>
         <div class="tut-mini-check">
           <strong>${chk.q}</strong>
@@ -264,10 +269,10 @@
           </div>
         </div>
         <div class="sprite-grid">
-          ${spriteCard("verb-sing.png", "sing", "sings", "He sings.")}
-          ${spriteCard("verb-run.png", "run", "runs", "He runs.")}
-          ${spriteCard("verb-laugh.png", "laugh", "laughs", "He laughs.")}
-          ${spriteCard("verb-jump.png", "jump", "jumps", "He jumps.")}
+          ${spriteCard("verb-mage-sing.png", "sing", "sings", "She sings.", "She: <span>sings</span>")}
+          ${spriteCard("verb-run.png", "run", "runs", "He runs.", "He: <span>runs</span>")}
+          ${spriteCard("verb-buzz.png", "buzz", "buzzes", "It buzzes.", "It: <span>buzzes</span>")}
+          ${spriteCard(["verb-sing.png", "verb-mage-sing.png"], "sing", "sing", "They sing.", "They: <span>sing</span> (sem -s!)")}
         </div>
       `
     },
@@ -280,9 +285,9 @@
           <p>Com <strong>He / She / It</strong>, adicionamos <strong>-es</strong> no final:</p>
         </div>
         <div class="sprite-grid">
-          ${spriteCard("verb-fix.png", "fix", "fixes", "He fixes.")}
+          ${spriteCard("verb-mage-fix.png", "fix", "fixes", "She fixes.")}
           ${spriteCard("verb-go.png", "go", "goes", "He goes.")}
-          ${spriteCard("verb-wish.png", "wish", "wishes", "He wishes.")}
+          ${spriteCard("verb-mage-wish.png", "wish", "wishes", "She wishes.")}
           ${spriteCard("verb-buzz.png", "buzz", "buzzes", "It buzzes.")}
         </div>
       `
@@ -297,7 +302,7 @@
         </div>
         <div class="sprite-grid three-col">
           ${spriteCard("verb-carry.png", "carry", "carries", "He carries.")}
-          ${spriteCard("verb-cry.png", "cry", "cries", "He cries.")}
+          ${spriteCard("verb-mage-cry.png", "cry", "cries", "She cries.")}
           ${spriteCard("verb-tidy.png", "tidy", "tidies", "He tidies.")}
         </div>
       `
@@ -311,9 +316,9 @@
           <p>Apenas adicionamos <strong>-s</strong> normalmente:</p>
         </div>
         <div class="sprite-grid three-col">
-          ${spriteCard("verb-say.png", "say", "says", "He says hi.")}
+          ${spriteCard("verb-mage-say.png", "say", "says", "She says hi.")}
           ${spriteCard("verb-play.png", "play", "plays", "He plays.")}
-          ${spriteCard("verb-buy.png", "buy", "buys", "He buys.")}
+          ${spriteCard("verb-mage-buy.png", "buy", "buys", "She buys.")}
         </div>
         <div class="tut-box">
           <span class="tut-box-title">🛡️ Lembrete para a Batalha:</span>

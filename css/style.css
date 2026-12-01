@@ -1370,6 +1370,15 @@ code {
   image-rendering: pixelated;
 }
 
+.verb-sprite-pair {
+  gap: 4px;
+}
+
+.verb-sprite-pair .verb-sprite {
+  width: 62px;
+  height: 62px;
+}
+
 .sprite-grid.three-col .verb-sprite {
   width: 72px;
   height: 72px;
